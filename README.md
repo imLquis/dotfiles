@@ -7,9 +7,9 @@ and the config for the **Rex** terminal.
 The bar and border can follow your wallpaper: the `auto` theme picks its colours from
 the current wallpaper and switches between light and dark with macOS.
 
-## What's inside
+## Contents
 
-| Folder                          | What it is                                                                    |
+| Folder                          | Content                                                                       |
 | ------------------------------- | ----------------------------------------------------------------------------- |
 | `aerospace/`                    | AeroSpace config, plus `main-stack.sh` for a main window + stack layout       |
 | `sketchybar/`                   | The bar: `layouts/` (bar designs), `themes/` (colours), `theme.sh` (switcher) |
