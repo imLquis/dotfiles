@@ -1,0 +1,18 @@
+#!/bin/bash
+CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+source "$CONFIG_DIR/colors.sh"
+DARK_TEXT="0xff${BAR_COLOR:4}"
+FOCUSED="${FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused 2>/dev/null)}"
+ALL=$(aerospace list-workspaces --all 2>/dev/null); [ -z "$ALL" ] && ALL="1 2 3 4 5 6 7 8 9"
+OCCUPIED=" $(aerospace list-windows --all --format '%{workspace}' 2>/dev/null | sort -u | tr '\n' ' ') "
+args=()
+for sid in $ALL; do
+  if [ "$sid" = "$FOCUSED" ]; then
+    args+=(--set "pb_ws.$sid" drawing=on label.color=$DARK_TEXT label.background.color=$ACCENT_COLOR)
+  elif [[ "$OCCUPIED" == *" $sid "* ]]; then
+    args+=(--set "pb_ws.$sid" drawing=on label.color=$GREY_4 label.background.color=$GREY_1)
+  else
+    args+=(--set "pb_ws.$sid" drawing=off)
+  fi
+done
+sketchybar "${args[@]}"

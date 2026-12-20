@@ -1,0 +1,133 @@
+# dotfiles
+
+My macOS desktop: tiling windows with **AeroSpace**, a **SketchyBar** status bar with
+16 layouts and 22 colour themes, a **JankyBorders** outline around the focused window,
+and the config for the **Rex** terminal.
+
+The bar and border can follow your wallpaper: the `auto` theme picks its colours from
+the current wallpaper and switches between light and dark with macOS.
+
+## What's inside
+
+| Folder                          | What it is                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `aerospace/`                    | AeroSpace config, plus `main-stack.sh` for a main window + stack layout       |
+| `sketchybar/`                   | The bar: `layouts/` (bar designs), `themes/` (colours), `theme.sh` (switcher) |
+| `sketchybar/plugins/borders.sh` | Starts JankyBorders in the theme's accent colour                              |
+| `rex/init.lua`                  | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                       |
+
+## Install
+
+1. Install the tools:
+
+   ```bash
+   brew install --cask nikitabobko/tap/aerospace
+   brew tap FelixKratz/formulae
+   brew install sketchybar borders jq fzf
+   brew install --cask font-sketchybar-app-font font-sf-pro font-departure-mono-nerd-font
+   ```
+
+   `jq` is used by several bar items, `fzf` only by the interactive theme picker.
+   The `auto` theme also needs `python3` (the one that comes with Xcode's command line
+   tools is enough).
+
+2. Clone the repo and link the folders into `~/.config`:
+
+   ```bash
+   git clone https://github.com/imLquis/dotfiles.git ~/.config/.dotfiles
+   ln -s ~/.config/.dotfiles/aerospace ~/.config/aerospace
+   ln -s ~/.config/.dotfiles/sketchybar ~/.config/sketchybar
+   mkdir -p ~/.config/rex && ln -s ~/.config/.dotfiles/rex/init.lua ~/.config/rex/init.lua
+   ```
+
+   Back up any existing `~/.config/aerospace` or `~/.config/sketchybar` first.
+
+3. Start everything:
+
+   ```bash
+   brew services start sketchybar
+   open -a AeroSpace
+   ```
+
+   AeroSpace asks for Accessibility access on first start. JankyBorders is started by
+   the bar, so it needs nothing else.
+
+4. Recommended macOS settings for AeroSpace: turn off **Displays have separate Spaces**
+   (System Settings → Desktop & Dock), and set the menu bar to hide automatically so
+   SketchyBar can take its place.
+
+## Switching the bar's look
+
+```bash
+~/.config/sketchybar/theme.sh                    # pick a colour theme (fzf)
+~/.config/sketchybar/theme.sh <name> | next      # switch theme
+~/.config/sketchybar/theme.sh layout             # pick a layout (fzf)
+~/.config/sketchybar/theme.sh layout <name>      # switch layout
+~/.config/sketchybar/theme.sh position <auto|top|bottom|left|right>
+```
+
+I use the folling aliases:
+
+```bash
+alias sbt='~/.config/sketchybar/theme.sh'
+alias sbl='~/.config/sketchybar/theme.sh layout'
+alias sbp='~/.config/sketchybar/theme.sh position'
+```
+
+**Layouts:** bento, capsule, glass, horns, hud, i3bar, islands, monitor, pebble, pixel,
+polybar, sidebar, statusline, taskbar, waybar, zen.
+
+**Themes:** auto (follows the wallpaper), amber, blue, catppuccin, dimmed,
+dragon, everforest, gray, green, gruvbox, i3, nord, onedark, orange, phosphor,
+purple, red, rosepine, teal, tokyonight, yellow, zenwritten.
+
+Your choices are saved in `~/.cache`, not in the repo. When the bar moves, AeroSpace's
+window gaps move with it.
+
+## Keys
+
+A big struggle I had, on my german keyboard Layout with aersopace:
+
+AeroSpace uses `Ctrl-Alt` as its main modifier. Keys are mapped by US key positions
+(`key-mapping.preset = 'qwerty'`), so on other layouts some keys sit elsewhere:
+on a German keyboard `;` is `Ö`.
+
+| Keys                        | Action                                   |
+| --------------------------- | ---------------------------------------- |
+| `Ctrl-Alt-H/J/K/L`          | Focus left / down / up / right           |
+| `Alt-Shift-H/J/K/L`         | Move the window left / down / up / right |
+| `Ctrl-Alt-1…9`              | Go to workspace 1–9                      |
+| `Ctrl-Alt-Shift-1…9`        | Move the window to workspace 1–9         |
+| `Ctrl-Alt-Tab`              | Previous workspace                       |
+| `Ctrl-Alt-Shift-Tab`        | Move the workspace to the next monitor   |
+| `Ctrl-Alt-/`                | Tiles layout, horizontal / vertical      |
+| `Ctrl-Alt-,`                | Accordion layout, horizontal / vertical  |
+| `Ctrl-Alt-F`                | Float / tile the window                  |
+| `Ctrl-Alt--` / `Ctrl-Alt-=` | Shrink / grow the window                 |
+| `Ctrl-Alt-M`                | Main window width 2/3 ↔ 1/2              |
+| `Ctrl-Alt-Shift-M`          | Main + stack layout on / off             |
+| `Ctrl-Alt-Shift-;`          | Service mode (below)                     |
+
+### Main + stack
+
+`aerospace/main-stack.sh` gives every workspace a main window on the left (2/3 of the
+width) with the other windows stacked on the right. `Ctrl-Alt-M` switches the main
+window between 2/3 and 1/2 for the current workspace; `Ctrl-Alt-Shift-M` turns the
+whole thing off for AeroSpace's normal even tiling. Gaps are 20 px everywhere; change
+`side=` in `sketchybar/layouts/default.gaps` and the `gaps.*` lines in
+`aerospace.toml` together.
+
+### Rex
+
+Just the best terminal, i have used, its truly an amazing piece of software.
+
+## Credits
+
+- [AeroSpace](https://github.com/nikitabobko/AeroSpace),
+  [SketchyBar](https://github.com/FelixKratz/SketchyBar) and
+  [JankyBorders](https://github.com/FelixKratz/JankyBorders)
+- App icons in the bar: [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+
+## License
+
+[MIT](LICENSE)

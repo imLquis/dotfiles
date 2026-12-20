@@ -1,0 +1,43 @@
+#!/bin/bash
+
+# Entry point. Loads the shared colors and icons, then the active layout from
+# layouts/<name>/bar.sh. Switch layouts and themes with theme.sh:
+#   theme.sh layout glass | pixel | next      theme.sh <theme> | next
+#   theme.sh position auto | top | bottom | left | right | next
+# All choices are stored in ~/.cache, outside the repo.
+
+
+export CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+source "$CONFIG_DIR/colors.sh" # Loads the active theme's colors
+source "$CONFIG_DIR/icons.sh"  # Loads all defined icons
+
+export PLUGIN_DIR="$CONFIG_DIR/plugins" # Plugins shared by all layouts
+
+LAYOUT="$(cat "$HOME/.cache/sketchybar_layout" 2>/dev/null)"
+[ -f "$CONFIG_DIR/layouts/$LAYOUT/bar.sh" ] || LAYOUT=pixel
+export LAYOUT_DIR="$CONFIG_DIR/layouts/$LAYOUT"
+
+source "$LAYOUT_DIR/bar.sh"
+
+# Wallpaper watcher (every layout): when the wallpaper or light/dark mode changes,
+# wallsync.sh refreshes the "auto" theme's colours and the rex colour scheme.
+# macOS posts AppleInterfaceThemeChangedNotification on every light/dark switch,
+# so the "auto" theme follows the appearance at once instead of within 10 s.
+sketchybar --add event appearance_change AppleInterfaceThemeChangedNotification
+sketchybar --add item wallsync left \
+           --set wallsync drawing=off updates=on update_freq=10 \
+                          script="$PLUGIN_DIR/wallsync.sh" \
+           --subscribe wallsync appearance_change
+
+# Focused-window border in the theme's accent colour (follows the wallpaper with "auto")
+"$PLUGIN_DIR/borders.sh"
+
+# Position override (theme.sh position): applied only if it suits the layout
+# (horizontal layouts: top/bottom, the sidebar: left/right); auto keeps the
+# layout's own placement.
+POSITION="$(cat "$HOME/.cache/sketchybar_position" 2>/dev/null)"
+NATIVE="$(cat "$LAYOUT_DIR/default_position" 2>/dev/null || echo top)"
+case "$NATIVE:$POSITION" in
+  top:top|top:bottom|bottom:top|bottom:bottom|left:left|left:right|right:left|right:right)
+    sketchybar --bar position="$POSITION" ;;
+esac
