@@ -5,9 +5,9 @@
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
-export ISLAND_COLOR="0xe6${GREY_1:4}"     # theme's GREY_1 at 90% opacity
+export ISLAND_COLOR="0xe6${GREY_1:4}" # theme's GREY_1 at 90% opacity
 export ISLAND_BORDER="$BAR_BORDER_COLOR"
-export ISLAND_FOCUS="$GREY_2"             # pill behind the focused workspace
+export ISLAND_FOCUS="$GREY_2" # pill behind the focused workspace
 
 sketchybar --bar \
   position=top \
@@ -38,19 +38,20 @@ sketchybar --default "${default[@]}"
 
 # island <name> <member items or /regex/...>
 island() {
-  local name=$1; shift
+  local name=$1
+  shift
   sketchybar --add bracket "$name" "$@" \
-             --set "$name" background.drawing=on \
-                           background.color=$ISLAND_COLOR \
-                           background.corner_radius=10 \
-                           background.height=28 \
-                           background.border_width=1 \
-                           background.border_color=$ISLAND_BORDER
+    --set "$name" background.drawing=on \
+    background.color=$ISLAND_COLOR \
+    background.corner_radius=10 \
+    background.height=28 \
+    background.border_width=1 \
+    background.border_color=$ISLAND_BORDER
 }
 # gap <name> <left|right>: empty space between islands
 gap() {
   sketchybar --add item "$1" "$2" \
-             --set "$1" width=10 icon.drawing=off label.drawing=off
+    --set "$1" width=10 icon.drawing=off label.drawing=off
 }
 
 # -- Left --
