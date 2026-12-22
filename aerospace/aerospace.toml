@@ -111,17 +111,17 @@ gaps.outer.right =      20
     # 'tell application "Terminal" to tell (do script) to activate' '''
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    ctrl-alt-slash = 'layout tiles horizontal vertical'
-    ctrl-alt-comma = 'layout accordion horizontal vertical'
-    ctrl-alt-f = 'layout floating tiling' # toggle floating / tiling for the focused window
-    ctrl-alt-m = 'exec-and-forget ~/.config/aerospace/main-stack.sh cycle'        # main window width 2/3 <-> 1/2 (this workspace)
-    ctrl-alt-shift-m = 'exec-and-forget ~/.config/aerospace/main-stack.sh toggle' # main + stack on/off (off: normal even tiling)
+    ctrl-alt-cmd-slash = 'layout tiles horizontal vertical'
+    ctrl-alt-cmd-comma = 'layout accordion horizontal vertical'
+    ctrl-alt-cmd-f = 'layout floating tiling' # toggle floating / tiling for the focused window
+    ctrl-alt-cmd-m = 'exec-and-forget ~/.config/aerospace/main-stack.sh cycle'        # main window width 2/3 <-> 1/2 (this workspace)
+    ctrl-alt-cmd-shift-m = 'exec-and-forget ~/.config/aerospace/main-stack.sh toggle' # main + stack on/off (off: normal even tiling)
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    ctrl-alt-h = 'focus left'
-    ctrl-alt-j = 'focus down'
-    ctrl-alt-k = 'focus up'
-    ctrl-alt-l = 'focus right'
+    ctrl-alt-cmd-h = 'focus left'
+    ctrl-alt-cmd-j = 'focus down'
+    ctrl-alt-cmd-k = 'focus up'
+    ctrl-alt-cmd-l = 'focus right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
@@ -130,37 +130,37 @@ gaps.outer.right =      20
     alt-shift-l = 'move right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-    ctrl-alt-minus = 'resize smart -50'
-    ctrl-alt-equal = 'resize smart +50'
+    ctrl-alt-cmd-minus = 'resize smart -50'
+    ctrl-alt-cmd-equal = 'resize smart +50'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    ctrl-alt-1 = 'workspace 1'
-    ctrl-alt-2 = 'workspace 2'
-    ctrl-alt-3 = 'workspace 3'
-    ctrl-alt-4 = 'workspace 4'
-    ctrl-alt-5 = 'workspace 5'
-    ctrl-alt-6 = 'workspace 6'
-    ctrl-alt-7 = 'workspace 7'
-    ctrl-alt-8 = 'workspace 8'
-    ctrl-alt-9 = 'workspace 9'
+    ctrl-alt-cmd-1 = 'workspace 1'
+    ctrl-alt-cmd-2 = 'workspace 2'
+    ctrl-alt-cmd-3 = 'workspace 3'
+    ctrl-alt-cmd-4 = 'workspace 4'
+    ctrl-alt-cmd-5 = 'workspace 5'
+    ctrl-alt-cmd-6 = 'workspace 6'
+    ctrl-alt-cmd-7 = 'workspace 7'
+    ctrl-alt-cmd-8 = 'workspace 8'
+    ctrl-alt-cmd-9 = 'workspace 9'
     
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    ctrl-alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
-    ctrl-alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
-    ctrl-alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
-    ctrl-alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
-    ctrl-alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
-    ctrl-alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
-    ctrl-alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
-    ctrl-alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
-    ctrl-alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+    ctrl-alt-cmd-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+    ctrl-alt-cmd-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+    ctrl-alt-cmd-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+    ctrl-alt-cmd-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+    ctrl-alt-cmd-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
+    ctrl-alt-cmd-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+    ctrl-alt-cmd-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+    ctrl-alt-cmd-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+    ctrl-alt-cmd-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
        # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-    ctrl-alt-tab = 'workspace-back-and-forth'
+    ctrl-alt-cmd-tab = 'workspace-back-and-forth'
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
-    ctrl-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    ctrl-alt-cmd-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-    ctrl-alt-shift-semicolon = 'mode service' # German keyboard: Ctrl-Alt-Shift-Ö (keys use US positions)
+    ctrl-alt-cmd-shift-semicolon = 'mode service' # German keyboard: Hyper-Shift-Ö (keys use US positions)
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -184,7 +184,7 @@ gaps.outer.right =      20
 
 
 # Main + stack: when a window opens, the main window takes the left 2/3 (or 1/2,
-# Ctrl-Alt-M) and the others stack on the right (see main-stack.sh). Runs for every new window,
+# Hyper-M) and the others stack on the right (see main-stack.sh). Runs for every new window,
 # then the rules below are checked as well.
 [[on-window-detected]]
 check-further-callbacks = true

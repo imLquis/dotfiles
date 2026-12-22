@@ -90,31 +90,33 @@ window gaps move with it.
 
 A big struggle I had, on my german keyboard Layout with aersopace:
 
-AeroSpace uses `Ctrl-Alt` as its main modifier. Keys are mapped by US key positions
+AeroSpace uses a Hyper Key (`Ctrl-Alt-Cmd`, written `ctrl-alt-cmd` in
+`aerospace.toml`) as its main modifier. I use Tinycast's Hyper Key on
+Right Command with **Include Shift** off, so `Hyper-Shift` shortcuts still work. Keys are mapped by US key positions
 (`key-mapping.preset = 'qwerty'`), so on other layouts some keys sit elsewhere:
 on a German keyboard `;` is `Ö`.
 
 | Keys                        | Action                                   |
 | --------------------------- | ---------------------------------------- |
-| `Ctrl-Alt-H/J/K/L`          | Focus left / down / up / right           |
+| `Hyper-H/J/K/L`          | Focus left / down / up / right           |
 | `Alt-Shift-H/J/K/L`         | Move the window left / down / up / right |
-| `Ctrl-Alt-1…9`              | Go to workspace 1–9                      |
-| `Ctrl-Alt-Shift-1…9`        | Move the window to workspace 1–9         |
-| `Ctrl-Alt-Tab`              | Previous workspace                       |
-| `Ctrl-Alt-Shift-Tab`        | Move the workspace to the next monitor   |
-| `Ctrl-Alt-/`                | Tiles layout, horizontal / vertical      |
-| `Ctrl-Alt-,`                | Accordion layout, horizontal / vertical  |
-| `Ctrl-Alt-F`                | Float / tile the window                  |
-| `Ctrl-Alt--` / `Ctrl-Alt-=` | Shrink / grow the window                 |
-| `Ctrl-Alt-M`                | Main window width 2/3 ↔ 1/2              |
-| `Ctrl-Alt-Shift-M`          | Main + stack layout on / off             |
-| `Ctrl-Alt-Shift-;`          | Service mode (below)                     |
+| `Hyper-1…9`              | Go to workspace 1–9                      |
+| `Hyper-Shift-1…9`        | Move the window to workspace 1–9         |
+| `Hyper-Tab`              | Previous workspace                       |
+| `Hyper-Shift-Tab`        | Move the workspace to the next monitor   |
+| `Hyper-/`                | Tiles layout, horizontal / vertical      |
+| `Hyper-,`                | Accordion layout, horizontal / vertical  |
+| `Hyper-F`                | Float / tile the window                  |
+| `Hyper--` / `Hyper-=` | Shrink / grow the window                 |
+| `Hyper-M`                | Main window width 2/3 ↔ 1/2              |
+| `Hyper-Shift-M`          | Main + stack layout on / off             |
+| `Hyper-Shift-;`          | Service mode (below)                     |
 
 ### Main + stack
 
 `aerospace/main-stack.sh` gives every workspace a main window on the left (2/3 of the
-width) with the other windows stacked on the right. `Ctrl-Alt-M` switches the main
-window between 2/3 and 1/2 for the current workspace; `Ctrl-Alt-Shift-M` turns the
+width) with the other windows stacked on the right. `Hyper-M` switches the main
+window between 2/3 and 1/2 for the current workspace; `Hyper-Shift-M` turns the
 whole thing off for AeroSpace's normal even tiling. Gaps are 20 px everywhere; change
 `side=` in `sketchybar/layouts/default.gaps` and the `gaps.*` lines in
 `aerospace.toml` together.

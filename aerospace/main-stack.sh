@@ -11,8 +11,8 @@
 #                            or the focused one when run by hand; does nothing while off
 #   main-stack.sh <ws>       arrange workspace <ws>
 #   main-stack.sh cycle [ws] switch the main width of the focused workspace (or <ws>)
-#                            between 2/3 and 1/2 (Ctrl-Alt-M). Each workspace keeps its own choice.
-#   main-stack.sh toggle     switch main + stack on or off (Ctrl-Alt-Shift-M). Off puts
+#                            between 2/3 and 1/2 (Hyper-M). Each workspace keeps its own choice.
+#   main-stack.sh toggle     switch main + stack on or off (Hyper-Shift-M). Off puts
 #                            every workspace back to AeroSpace's even side-by-side tiles
 #                            and leaves new windows alone; on arranges every workspace again.
 # Main is the focused window when switching on, and stays that window as others open.
@@ -115,7 +115,7 @@ cycle() {
   local ws=${1:-$(aerospace list-workspaces --focused)} main width
   [ "$(ratio "$ws")" = 2/3 ] && put "$RATIOS" "$ws" 1/2 || put "$RATIOS" "$ws" 2/3
   if ! is_on; then
-    osascript -e 'display notification "Turn it on with Ctrl-Alt-Shift-M" with title "Main + stack is off"' 2>/dev/null
+    osascript -e 'display notification "Turn it on with Hyper-Shift-M" with title "Main + stack is off"' 2>/dev/null
     return
   fi
   read_ws "$ws"
