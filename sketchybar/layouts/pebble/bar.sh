@@ -65,5 +65,7 @@ pebble media_pebble '/np\..*/'
 # -- Right --
 source $ITEM_DIR/clock.sh
 pebble clock_pebble '/clk\..*/'
+source $ITEM_DIR/calendar.sh
+pebble cal_pebble cal.dot cal.title cal.when
 
 sketchybar --update
