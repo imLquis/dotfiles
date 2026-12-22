@@ -15,6 +15,7 @@ the current wallpaper and switches between light and dark with macOS.
 | `sketchybar/`                   | The bar: `layouts/` (bar designs), `themes/` (colours), `theme.sh` (switcher) |
 | `sketchybar/plugins/borders.sh` | Starts JankyBorders in the theme's accent colour                              |
 | `rex/init.lua`                  | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                       |
+| `nvim/`                         | Neovim config based on LazyVim, with obsidian.nvim for notes                  |
 
 ## Install
 
@@ -37,10 +38,11 @@ the current wallpaper and switches between light and dark with macOS.
    git clone https://github.com/imLquis/dotfiles.git ~/.config/.dotfiles
    ln -s ~/.config/.dotfiles/aerospace ~/.config/aerospace
    ln -s ~/.config/.dotfiles/sketchybar ~/.config/sketchybar
+   ln -s ~/.config/.dotfiles/nvim ~/.config/nvim
    mkdir -p ~/.config/rex && ln -s ~/.config/.dotfiles/rex/init.lua ~/.config/rex/init.lua
    ```
 
-   Back up any existing `~/.config/aerospace` or `~/.config/sketchybar` first.
+   Back up any existing `~/.config/aerospace`, `~/.config/sketchybar` or `~/.config/nvim` first.
 
 3. Start everything:
 
