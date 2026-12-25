@@ -12,7 +12,7 @@ export ISLAND_FOCUS="$GREY_2" # pill behind the focused workspace
 sketchybar --bar \
   position=top \
   height=36 \
-  margin=6 \
+  margin=20 \
   y_offset=4 \
   color=$TRANSPARENT \
   border_width=0 \

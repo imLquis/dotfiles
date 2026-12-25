@@ -4,6 +4,7 @@
 # layouts/<name>/bar.sh. Switch layouts and themes with theme.sh:
 #   theme.sh layout glass | pixel | next      theme.sh <theme> | next
 #   theme.sh position auto | top | bottom | left | right | next
+#   theme.sh font "SF Pro Rounded" | layout | next
 # All choices are stored in ~/.cache, outside the repo.
 
 
@@ -18,6 +19,11 @@ LAYOUT="$(cat "$HOME/.cache/sketchybar_layout" 2>/dev/null)"
 export LAYOUT_DIR="$CONFIG_DIR/layouts/$LAYOUT"
 
 source "$LAYOUT_DIR/bar.sh"
+
+# Font override (theme.sh font): swaps every text label to the chosen font,
+# keeping weights and sizes; icons keep theirs. "layout" keeps the layout's fonts.
+source "$PLUGIN_DIR/font.sh"
+font_apply
 
 # Wallpaper watcher (every layout): when the wallpaper or light/dark mode changes,
 # wallsync.sh refreshes the "auto" theme's colours and the rex colour scheme.

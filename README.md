@@ -66,7 +66,13 @@ the current wallpaper and switches between light and dark with macOS.
 ~/.config/sketchybar/theme.sh layout             # pick a layout (fzf)
 ~/.config/sketchybar/theme.sh layout <name>      # switch layout
 ~/.config/sketchybar/theme.sh position <auto|top|bottom|left|right>
+~/.config/sketchybar/theme.sh font               # pick the text font (fzf, all installed fonts)
+~/.config/sketchybar/theme.sh font <family>      # e.g. "SF Pro Rounded"; layout = the layout's own
+~/.config/sketchybar/theme.sh font next | list   # cycle a short list (FONT_CYCLE in plugins/font.sh)
 ```
+
+The font switch changes every text label in any layout and keeps its weight and size; a
+font without that weight gets its closest one. Icons keep their own fonts.
 
 I use the folling aliases:
 
@@ -74,6 +80,7 @@ I use the folling aliases:
 alias sbt='~/.config/sketchybar/theme.sh'
 alias sbl='~/.config/sketchybar/theme.sh layout'
 alias sbp='~/.config/sketchybar/theme.sh position'
+alias sbf='~/.config/sketchybar/theme.sh font'
 ```
 
 **Layouts:** bento, capsule, glass, horns, hud, i3bar, islands, monitor, pebble, pixel,

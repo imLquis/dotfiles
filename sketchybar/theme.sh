@@ -14,6 +14,12 @@
 #                            auto = wherever the layout puts it (default_position
 #                            file; top if none). Horizontal layouts take top/bottom,
 #                            the sidebar takes left/right.
+#   theme.sh font            fuzzy-pick the text font from all installed fonts
+#   theme.sh font <family>   use that font for all text, e.g. "SF Pro Rounded"
+#   theme.sh font layout     back to each layout's own fonts
+#   theme.sh font next       next font from a short list (FONT_CYCLE in plugins/font.sh)
+#   theme.sh font list       that short list, current one marked
+#                            Labels keep their weight and size; icons keep their fonts.
 # Choices live in ~/.cache, outside the repo, so switching keeps git clean.
 # AeroSpace's outer gaps follow the bar: on every layout or position switch the
 # four gaps.outer lines are rewritten (through the symlink) and AeroSpace is
@@ -102,7 +108,34 @@ mkdir -p "$CACHE"
 LAYOUT_NOW="$(cat "$CACHE/sketchybar_layout" 2>/dev/null || echo pixel)"
 POS_NOW="$(cat "$CACHE/sketchybar_position" 2>/dev/null || echo auto)"
 
-if [ "$1" = position ]; then
+if [ "$1" = font ]; then
+  source "$SB/plugins/font.sh"
+  cur="$(cat "$FONT_FILE" 2>/dev/null)"; cur="${cur:-layout}"
+  case "$2" in
+    "")
+      command -v fzf >/dev/null || { echo "fzf not installed: brew install fzf" >&2; exit 1; }
+      name="$({ echo layout; font_families; } | fzf --prompt="font ($cur)> ")" || exit 0 ;;
+    next|list)
+      list=(layout)
+      while IFS= read -r f; do list+=("$f"); done < <(font_cycle)
+      if [ "$2" = list ]; then
+        for f in "${list[@]}"; do [ "$f" = "$cur" ] && echo "* $f" || echo "  $f"; done
+        exit 0
+      fi
+      name="${list[0]}"
+      for i in "${!list[@]}"; do
+        [ "${list[$i]}" = "$cur" ] && name="${list[$(( (i + 1) % ${#list[@]} ))]}"
+      done ;;
+    *) name="$2" ;;
+  esac
+  if [ "$name" != layout ] && ! font_families | grep -qxF "$name"; then
+    echo "no font: $name (try: theme.sh font, to pick from the installed ones)"; exit 1
+  fi
+  echo "$name" > "$FONT_FILE"
+  echo "font: $name"
+  sketchybar --reload
+  exit 0
+elif [ "$1" = position ]; then
   name=$(pick position "" "$POS_NOW" "$2") || exit 0
   case " auto $(valid_positions "$LAYOUT_NOW") " in
     *" $name "*) ;;
