@@ -8,7 +8,10 @@ config-version = 2
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = ['exec-and-forget /bin/bash ~/.config/.dotfiles/grain/grain.sh on'] # paper grain overlay
+after-startup-command = [
+    'exec-and-forget /bin/bash ~/.config/.dotfiles/grain/grain.sh on', # paper grain overlay
+    'exec-and-forget /bin/bash ~/.config/.dotfiles/veil/veil.sh on', # wallpaper veil (fake window transparency)
+]
 
 # Start AeroSpace at login
 start-at-login = true
@@ -173,6 +176,7 @@ gaps.outer.right =      20
     l = ['exec-and-forget /bin/bash ~/.config/sketchybar/theme.sh layout next', 'mode main'] # next SketchyBar layout
     p = ['exec-and-forget /bin/bash ~/.config/sketchybar/theme.sh position next', 'mode main'] # next SketchyBar position (top/bottom; left/right for the sidebar)
     g = ['exec-and-forget /bin/bash ~/.config/.dotfiles/grain/grain.sh', 'mode main'] # grain overlay on/off
+    v = ['exec-and-forget /bin/bash ~/.config/.dotfiles/veil/veil.sh', 'mode main'] # wallpaper veil on/off
 
     # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
     #s = ['layout sticky tiling', 'mode main']

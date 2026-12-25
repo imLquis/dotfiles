@@ -26,3 +26,9 @@ rex.bind("ctrl+a>h", "pane.focus.left")
 rex.bind("ctrl+a>j", "pane.focus.down")
 rex.bind("ctrl+a>k", "pane.focus.up")
 rex.bind("ctrl+a>l", "pane.focus.right")
+
+-- Word / line deletion (zsh vi insert mode binds the keys these send, see ~/.zshrc)
+rex.bind("alt+backspace", "pane.send_key", { key = "ctrl+w" }) -- delete word left
+rex.bind("alt+delete", "pane.send_key", { key = "alt+d" })     -- delete word right
+rex.bind("cmd+backspace", "pane.send_key", { key = "ctrl+u" }) -- delete to line start
+rex.bind("cmd+delete", "pane.send_key", { key = "ctrl+k" })    -- delete to line end
