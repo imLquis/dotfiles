@@ -7,12 +7,12 @@
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
-export PEBBLE="0x$(glass_alpha 73)${GREY_1:4}"  # theme's darkest tone at 45% (more if the wallpaper needs it), blurred
+export PEBBLE="0x$(glass_alpha 73)${GREY_1:4}" # theme's darkest tone at 45% (more if the wallpaper needs it), blurred
 
 sketchybar --bar \
   position=top \
   height=30 \
-  margin=16 \
+  margin=24 \
   y_offset=6 \
   color=$TRANSPARENT \
   border_width=0 \
@@ -41,14 +41,14 @@ sketchybar --default "${default[@]}"
 pebble() {
   local name=$1; shift
   sketchybar --add bracket "$name" "$@" \
-             --set "$name" background.drawing=on \
-                           background.color=$PEBBLE \
-                           background.corner_radius=13 \
-                           background.height=26 \
-                           background.border_width=1 \
-                           background.border_color=$BAR_BORDER_COLOR \
-                           background.shadow.drawing=on \
-                           blur_radius=30
+    --set "$name" background.drawing=on \
+    background.color=$BAR_BORDER_COLOR \
+    background.corner_radius=13 \
+    background.height=26 \
+    background.border_width=1 \
+    background.border_color=$BAR_BORDER_COLOR \
+    background.shadow.drawing=on \
+    blur_radius=30
 }
 # pad <name> <left|right> <width>: invisible spacer
 pad() {

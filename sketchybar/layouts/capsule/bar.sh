@@ -6,13 +6,13 @@
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
-export GLASS="0x$(glass_alpha 59)${GREY_1:4}"   # theme's darkest tone at 35% (more if the wallpaper needs it), blurred
-export GLASS_POPUP="0xcc${GREY_1:4}"    # popups need more contrast
+export GLASS="0x$(glass_alpha 59)${GREY_1:4}" # theme's darkest tone at 35% (more if the wallpaper needs it), blurred
+export GLASS_POPUP="0xcc${GREY_1:4}"          # popups need more contrast
 
 sketchybar --bar \
   position=top \
   height=32 \
-  margin=180 \
+  margin=60 \
   y_offset=6 \
   corner_radius=16 \
   blur_radius=30 \

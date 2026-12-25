@@ -7,15 +7,15 @@
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
-export GLASS="0x$(glass_alpha 4d)${GREY_1:4}"   # theme's darkest tone at 30% (more if the wallpaper needs it), blurred
+export GLASS="0x$(glass_alpha 4d)${GREY_1:4}" # theme's darkest tone at 30% (more if the wallpaper needs it), blurred
 export GLASS_POPUP="0xcc${GREY_1:4}"
-export CHIP="$ITEM_BG_COLOR"            # inset chips
-export CHIP_FOCUS="0x40${GREY_4:4}"     # focused workspace chip
+export CHIP="$ITEM_BG_COLOR"        # inset chips
+export CHIP_FOCUS="0x40${GREY_4:4}" # focused workspace chip
 
 sketchybar --bar \
   position=top \
   height=36 \
-  margin=14 \
+  margin=20 \
   y_offset=4 \
   corner_radius=14 \
   blur_radius=30 \
@@ -55,10 +55,10 @@ sketchybar --default "${default[@]}"
 chip() {
   local name=$1; shift
   sketchybar --add bracket "$name" "$@" \
-             --set "$name" background.drawing=on \
-                           background.color=$CHIP \
-                           background.corner_radius=9 \
-                           background.height=28
+    --set "$name" background.drawing=on \
+    background.color=$CHIP \
+    background.corner_radius=9 \
+    background.height=28
 }
 
 # -- Left --

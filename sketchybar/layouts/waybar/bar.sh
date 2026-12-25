@@ -6,13 +6,13 @@
 # Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
-export MODULE_BG="0xf2${GREY_1:4}"       # surface0, slightly see-through
-export DARK_TEXT="0xff${BAR_COLOR:4}"     # base colour, for text on accent pills
+export MODULE_BG="0xf2${GREY_1:4}"    # surface0, slightly see-through
+export DARK_TEXT="0xff${BAR_COLOR:4}" # base colour, for text on accent pills
 
 sketchybar --bar \
   position=top \
   height=36 \
-  margin=10 \
+  margin=20 \
   y_offset=6 \
   color=$TRANSPARENT \
   border_width=0 \
