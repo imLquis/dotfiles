@@ -173,7 +173,7 @@ return {
         commandTab = "allWorkspaces",
         showFooter = true,
         order = "lastUsed",
-        scope = "activeWorkspace",
+        scope = "allWorkspaces",
     },
     appearance = {
         tabRailAppIcons = true,

@@ -2,7 +2,11 @@
 # Follows the wallpaper: pulls a palette from whatever WallpaperMachine is
 # showing (or the normal macOS desktop picture) and writes
 #   ~/.cache/sketchybar/wallpaper_colors.sh   used by the "auto" theme
-#   ~/.cache/sketchybar/rex-wallpaper         Ghostty-format scheme for rex
+#   ~/.cache/sketchybar/rex-wallpaper         Ghostty-format scheme, imported into rex
+#                                             (needs Remote Control on in Rex)
+#   ~/.cache/sketchybar/obsidian-wallpaper.css  AnuPpuccin colours, copied into each
+#                                             Obsidian vault as snippets/wallpaper-colors.css
+#   ~/.cache/sketchybar/zen-wallpaper.css     Zen colours, copied into each Zen profile
 #
 #   wallsync.sh          check: sync only if the wallpaper or the light/dark mode
 #                        changed (the bar runs this every 10 s and on every
@@ -71,6 +75,50 @@ bar_edge() {
   case "$pos" in top|bottom|left|right) echo "$pos" ;; *) echo top ;; esac
 }
 
+# obsidian_sync: copy the generated snippet into every Obsidian vault as
+# .obsidian/snippets/wallpaper-colors.css. Obsidian reloads an enabled snippet when the
+# file changes; turning it on (Settings > Appearance > CSS snippets) is up to you.
+obsidian_sync() {
+  local css="$CACHE/obsidian-wallpaper.css" list vault
+  list="$HOME/Library/Application Support/obsidian/obsidian.json"
+  [ -s "$css" ] && [ -s "$list" ] || return 0
+  jq -r '.vaults[].path' "$list" 2>/dev/null | while IFS= read -r vault; do
+    [ -d "$vault/.obsidian" ] || continue
+    mkdir -p "$vault/.obsidian/snippets"
+    cmp -s "$css" "$vault/.obsidian/snippets/wallpaper-colors.css" \
+      || cp "$css" "$vault/.obsidian/snippets/wallpaper-colors.css"
+  done
+}
+
+# rex_sync: import the new scheme into every open Rex app and switch to it. Rex only
+# takes actions from outside with Remote Control on (Rex Settings > General); without
+# it this does nothing. The theme is named after the file, "rex-wallpaper".
+rex_sync() {
+  local scheme="$CACHE/rex-wallpaper" rex app
+  [ -s "$scheme" ] || return 0
+  rex="$(command -v rex)"
+  [ -x "$rex" ] || rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+  [ -x "$rex" ] || return 0
+  "$rex" --autostart=false --timeout 5s client ls --json 2>/dev/null \
+    | jq -r '.clients[] | select(.info.kind == "app") | .client_id' \
+    | while IFS= read -r app; do
+        "$rex" --autostart=false --timeout 5s -C "$app" do client.theme.import path="$scheme" >/dev/null 2>&1 \
+          && "$rex" --autostart=false --timeout 5s -C "$app" do client.theme.change name=rex-wallpaper >/dev/null 2>&1
+      done
+}
+
+# zen_sync: copy the --canvas-* colours into every Zen profile whose userChrome.css
+# uses them, as chrome/zen-wallpaper.css. The local Sine mod "wallpaper-sync"
+# (chrome/sine-mods/wallpaper-sync) notices the change and reloads it in open windows.
+zen_sync() {
+  local css="$CACHE/zen-wallpaper.css" chrome
+  [ -s "$css" ] || return 0
+  for chrome in "$HOME/Library/Application Support/zen/Profiles/"*/chrome; do
+    grep -qs -- '--canvas-' "$chrome/userChrome.css" || continue
+    cmp -s "$css" "$chrome/zen-wallpaper.css" || cp "$css" "$chrome/zen-wallpaper.css"
+  done
+}
+
 sync_now() {
   local key=$1 src tmp img
   echo "$key" > "$STAMP"     # stamp first, so a wallpaper that can't be read isn't retried every 10 s
@@ -89,6 +137,9 @@ sync_now() {
   local ok=$?
   rm -rf "$tmp"
   [ $ok -eq 0 ] || return 1
+  obsidian_sync
+  zen_sync
+  rex_sync &       # in the background, so a slow or closed Rex never holds up the bar
   [ "$(cat "$HOME/.cache/sketchybar_theme" 2>/dev/null)" = auto ] && sketchybar --reload
   return 0
 }
