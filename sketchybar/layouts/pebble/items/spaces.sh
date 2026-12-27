@@ -8,7 +8,7 @@ sketchybar --add event aerospace_workspace_change 2>/dev/null
 
 sketchybar --add item ws_pad_l left --set ws_pad_l width=8 icon.drawing=off label.drawing=off
 
-WORKSPACES=$(aerospace list-workspaces --all 2>/dev/null)
+WORKSPACES=$($HOME/.config/sketchybar/plugins/wm.sh list-workspaces --all 2>/dev/null)
 [ -z "$WORKSPACES" ] && WORKSPACES="1 2 3 4 5 6 7 8 9"
 for sid in $WORKSPACES; do
   sketchybar --add item space."$sid" left \
@@ -20,7 +20,7 @@ for sid in $WORKSPACES; do
     background.height=6 \
     background.corner_radius=3 \
     background.color=$GREY_3 \
-    click_script="aerospace workspace $sid"
+    click_script="$HOME/.config/sketchybar/plugins/wm.sh workspace $sid"
 done
 
 sketchybar --add item ws_pad_r left --set ws_pad_r width=8 icon.drawing=off label.drawing=off \

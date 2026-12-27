@@ -1,13 +1,13 @@
 #!/bin/bash
 # Islands layout: no bar background. Items are grouped into separate floating,
-# rounded "islands" (workspaces · app | music · status · clock), FelixKratz-style.
+# rounded "islands" (one per workspace · pop-ups · app | music · status · clock), FelixKratz-style.
 # Island colour is the theme's darkest tone, so it works with every theme.
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
 ITEM_DIR="$LAYOUT_DIR/items"
 export ISLAND_COLOR="0xe6${GREY_1:4}" # theme's GREY_1 at 90% opacity
 export ISLAND_BORDER="$BAR_BORDER_COLOR"
-export ISLAND_FOCUS="$GREY_2" # pill behind the focused workspace
+export ISLAND_FOCUS="$GREY_2" # fill of the focused workspace's island
 
 sketchybar --bar \
   position=top \
@@ -56,7 +56,7 @@ gap() {
 
 # -- Left --
 source $ITEM_DIR/spaces.sh
-island ws_island '/space\..*/' space_pad_l space_pad_r
+source $ITEM_DIR/popups.sh
 gap gap_l1 left
 source $ITEM_DIR/front_app.sh
 island app_island front_app
