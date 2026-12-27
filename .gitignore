@@ -5,3 +5,7 @@ __pycache__/
 
 # Private values (see .env.example)
 .env
+
+# Written by OmniWM from its current theme
+nvim/colors/omniwm.lua
+nvim/lua/omniwm.lua
