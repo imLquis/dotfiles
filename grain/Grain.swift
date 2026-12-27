@@ -39,10 +39,12 @@ func parseOptions() -> Options {
 /// A tile of monochrome noise: light and dark specks with small alpha, so it
 /// reads as grain on dark and light colours alike.
 func makeNoiseImage(scale: CGFloat, o: Options) -> NSImage {
-    let px = 256  // tile size in device pixels; big enough that repeats don't show
+    // tile size in device pixels: about 256, big enough that repeats don't show, and
+    // a whole number of grains, so there is no gap at the tile edge
+    let cells = max(1, 256 / o.size)
+    let px = cells * o.size
     var rgba = [UInt8](repeating: 0, count: px * px * 4)
     var rng = SystemRandomNumberGenerator()
-    let cells = px / o.size
     // warm light speck: parchment-ish instead of pure white
     let lr = 1.0, lg = 1.0 - 0.06 * o.warm, lb = 1.0 - 0.18 * o.warm
     for cy in 0..<cells {
