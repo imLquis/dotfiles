@@ -1,0 +1,2 @@
+# Keeps the monitor names and ids from .env out of git (see env.sh)
+omniwm/settings.luau filter=env
