@@ -50,6 +50,7 @@ return {
         ipcEnabled = true, -- omniwmctl, which SketchyBar uses (sketchybar/plugins/wm.sh)
         workspaceAutoBackAndForth = false,
         animationSpeed = 3,
+        animationsEnabled = false,
     },
     workspaceBar = {
         enabled = false, -- SketchyBar is the bar
@@ -173,7 +174,7 @@ return {
         commandTab = "allWorkspaces",
         showFooter = true,
         order = "lastUsed",
-        scope = "allWorkspaces",
+        scope = "activeWorkspace",
     },
     appearance = {
         tabRailAppIcons = true,
