@@ -12,6 +12,7 @@ CAL_SRC="${CONFIG_DIR:-$HOME/.config/sketchybar}/plugins/calendar_agent.swift"
 CAL_APP="$HOME/.cache/sketchybar/SketchybarCalendar.app"
 CAL_BIN="$CAL_APP/Contents/MacOS/SketchybarCalendar"
 CAL_FILE="$HOME/.cache/sketchybar/calendar"
+CAL_TODAY="$HOME/.cache/sketchybar/calendar_today" # all of today's events, same fields
 CAL_ID="sketchybar.calendar-helper"
 
 cal_build() {
@@ -28,7 +29,7 @@ cal_build() {
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSUIElement</key><true/>
   <key>NSCalendarsFullAccessUsageDescription</key>
-  <string>SketchyBar shows your current and next event in the menu bar.</string>
+  <string>SketchyBar shows your current and next event and today's events in the menu bar.</string>
 </dict></plist>
 EOF
   if swiftc -O -o "$tmp/app/Contents/MacOS/SketchybarCalendar" "$CAL_SRC" 2>"$tmp/err"; then

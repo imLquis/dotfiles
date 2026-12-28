@@ -24,7 +24,7 @@ the current wallpaper and switches between light and dark with macOS.
    ```bash
    brew install --cask nikitabobko/tap/aerospace
    brew tap FelixKratz/formulae
-   brew install sketchybar borders jq fzf
+   brew install sketchybar borders jq fzf switchaudio-osx
    brew install --cask font-sketchybar-app-font font-sf-pro font-departure-mono-nerd-font
    ```
 
@@ -92,6 +92,18 @@ purple, red, rosepine, teal, tokyonight, yellow, zenwritten.
 
 Your choices are saved in `~/.cache`, not in the repo. When the bar moves, AeroSpace's
 window gaps move with it.
+
+### Low Power Mode from the bar (islands)
+
+Click the battery: the leaf turns Low Power Mode on, the bolt turns it off, for the power
+source in use. macOS asks for an admin password each time. To skip that, allow only these
+four commands without one:
+
+```bash
+echo "$USER ALL=(root) NOPASSWD: /usr/bin/pmset -b lowpowermode 0, /usr/bin/pmset -b lowpowermode 1, /usr/bin/pmset -c lowpowermode 0, /usr/bin/pmset -c lowpowermode 1" | sudo tee /etc/sudoers.d/sketchybar-lowpower >/dev/null && sudo chmod 440 /etc/sudoers.d/sketchybar-lowpower && sudo visudo -c
+```
+
+Undo it with `sudo rm /etc/sudoers.d/sketchybar-lowpower`.
 
 ## Keys
 

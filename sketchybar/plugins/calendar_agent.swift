@@ -5,9 +5,12 @@
 // on now and the next one to ~/.cache/sketchybar/calendar, one per line:
 //   now|next <TAB> start <TAB> end <TAB> colour <TAB> link <TAB> title
 // (start/end in epoch seconds, colour as 0xffRRGGBB; colour and link are "-" when
-// missing, since the shell's `read` would merge empty tab fields), then
+// missing, since the shell's `read` would merge empty tab fields).
+// All of today's events, all-day ones first, go to calendar_today in the same
+// format, with allday|timed as the first field. After a change to either file it
 // sends `sketchybar --trigger calendar_update`. It refreshes every minute and
-// whenever a calendar changes. All-day, cancelled and declined events are skipped.
+// whenever a calendar changes. Cancelled and declined events are
+// skipped; all-day ones appear only in calendar_today.
 // Without Calendar access the file holds the single word "denied".
 //
 // It is an app rather than a script because macOS asks for Calendar access on
@@ -20,16 +23,18 @@ let store = EKEventStore()
 let lookahead: TimeInterval = 12 * 3600
 let cacheDir = NSHomeDirectory() + "/.cache/sketchybar"
 let outFile = cacheDir + "/calendar"
+let todayFile = cacheDir + "/calendar_today"
 let sketchybar = ["/opt/homebrew/bin/sketchybar", "/usr/local/bin/sketchybar"]
   .first { FileManager.default.isExecutableFile(atPath: $0) }
 
-var lastOutput: String?
+var lastOutput: [String]?
 
-func publish(_ text: String) {
-  guard text != lastOutput else { return }  // nothing new: leave the bar alone
-  lastOutput = text
+func publish(_ text: String, today: String = "") {
+  guard [text, today] != lastOutput else { return }  // nothing new: leave the bar alone
+  lastOutput = [text, today]
   try? FileManager.default.createDirectory(atPath: cacheDir, withIntermediateDirectories: true)
   try? text.write(toFile: outFile, atomically: true, encoding: .utf8)
+  try? today.write(toFile: todayFile, atomically: true, encoding: .utf8)
   guard let sketchybar else { return }
   let p = Process()
   p.executableURL = URL(fileURLWithPath: sketchybar)
@@ -70,21 +75,32 @@ func line(_ kind: String, _ e: EKEvent) -> String {
           hex(e.calendar.cgColor), link(e), title].map { $0.isEmpty ? "-" : $0 }.joined(separator: "\t")
 }
 
-func refresh() {
-  let now = Date()
-  let events = store.events(matching: store.predicateForEvents(
-      withStart: now, end: now.addingTimeInterval(lookahead), calendars: nil))
+// Events that touch the given time span, without cancelled and declined ones
+func events(from start: Date, to end: Date) -> [EKEvent] {
+  store.events(matching: store.predicateForEvents(withStart: start, end: end, calendars: nil))
     .filter { e in
-      !e.isAllDay && e.status != .canceled && e.endDate > now
+      e.status != .canceled && e.endDate > start && e.startDate < end
         && e.attendees?.first(where: { $0.isCurrentUser })?.participantStatus != .declined
     }
+}
+
+func todayLines() -> String {
+  guard let day = Calendar.current.dateInterval(of: .day, for: Date()) else { return "" }
+  let all = events(from: day.start, to: day.end).sorted { $0.startDate < $1.startDate }
+  return (all.filter { $0.isAllDay }.map { line("allday", $0) }
+    + all.filter { !$0.isAllDay }.map { line("timed", $0) }).joined(separator: "\n")
+}
+
+func refresh() {
+  let now = Date()
+  let events = events(from: now, to: now.addingTimeInterval(lookahead)).filter { !$0.isAllDay }
   // Several at once: the one that started last is the one you are in now.
   let current = events.filter { $0.startDate <= now }.max { $0.startDate < $1.startDate }
   let next = events.filter { $0.startDate > now }.min { $0.startDate < $1.startDate }
   var lines: [String] = []
   if let current { lines.append(line("now", current)) }
   if let next { lines.append(line("next", next)) }
-  publish(lines.joined(separator: "\n"))
+  publish(lines.joined(separator: "\n"), today: todayLines())
 }
 
 func start() {

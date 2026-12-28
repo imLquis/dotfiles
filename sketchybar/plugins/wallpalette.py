@@ -332,15 +332,21 @@ def main():
     sh += ['export ACC_%s=0xff%s' % (k, hexc(v)) for k, v in named.items()]
 
     # rex / Ghostty scheme: always a dark terminal (opaque background), whatever the
-    # macOS appearance, so it uses its own fixed lightnesses with the wallpaper's tint
-    rn = {k: hls_rgb(nudge(v), 0.68, ns) for k, v in hues.items()}
-    r_fg, r_white = hls_rgb(th, 0.84, bs * 0.75), hls_rgb(ah, 0.92, as_ * 0.5)
-    r_acc, r_sel = hls_rgb(ah, 0.68, as_), hls_rgb(th, 0.32, bs)
-    bg = hls_rgb(th, 0.07, bs * 1.1)
-    ansi = [hls_rgb(th, 0.16, bs), rn['RED'], rn['GREEN'], rn['YELLOW'],
-            rn['BLUE'], rn['MAGENTA'], rn['CYAN'], r_fg]
-    bright = [hls_rgb(th, 0.42, bs * 0.8)] + [hls_rgb(nudge(hues[k]), 0.76, ns) for k in
-              ('RED', 'GREEN', 'YELLOW', 'BLUE', 'MAGENTA', 'CYAN')] + [r_white]
+    # macOS appearance, so it uses its own fixed lightnesses with the wallpaper's tint.
+    # Darker and greyer than the bar's colours, to sit with the muted Neovim palette
+    # (nvim/lua/config/muted_palette.lua); accents are lightened only to stay readable.
+    bg = hls_rgb(th, 0.05, bs * 0.9)
+    rs = 0.23 + 0.07 * ts                       # accent saturation: .23 (grey wall) .. .30
+    rhues = dict(hues, GREEN=0.24, CYAN=0.47)   # sage and grey-teal instead of mint and aqua
+    def pigment(k, l0):
+        h = nudge(rhues[k])
+        l, _ = lightness_needed(h, rs, l0, 0.80, 4.5, [bg])
+        return hls_rgb(h, l, rs)
+    names = ('RED', 'GREEN', 'YELLOW', 'BLUE', 'MAGENTA', 'CYAN')
+    r_fg, r_white = hls_rgb(th, 0.76, bs * 0.6), hls_rgb(ah, 0.86, as_ * 0.4)
+    r_acc, r_sel = hls_rgb(ah, 0.62, as_ * 0.6), hls_rgb(th, 0.22, bs * 0.9)
+    ansi = [hls_rgb(th, 0.13, bs * 0.9)] + [pigment(k, 0.56) for k in names] + [r_fg]
+    bright = [hls_rgb(th, 0.38, bs * 0.7)] + [pigment(k, 0.65) for k in names] + [r_white]
     gh = ['# rex / Ghostty colour scheme generated from the current wallpaper by wallsync.sh']
     gh += ['palette = %d=#%s' % (i, hexc(c)) for i, c in enumerate(ansi + bright)]
     gh += ['background = #' + hexc(bg), 'foreground = #' + hexc(r_fg), 'cursor-color = #' + hexc(r_acc),

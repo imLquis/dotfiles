@@ -1,6 +1,6 @@
 #!/bin/bash
 # Islands layout: no bar background. Items are grouped into separate floating,
-# rounded "islands" (one per workspace · pop-ups · app | music · status · clock), FelixKratz-style.
+# rounded "islands" (one per workspace · pop-ups · app | music · audio · battery · agenda · clock), FelixKratz-style.
 # Island colour is the theme's darkest tone, so it works with every theme.
 # Default theme: auto. Sourced by ../../sketchybarrc.
 
@@ -48,6 +48,18 @@ island() {
     background.border_width=1 \
     background.border_color=$ISLAND_BORDER
 }
+# Pop-up style shared by all islands that have one
+ISLAND_POPUP=(
+  popup.align=right
+  popup.y_offset=6
+  popup.height=28
+  popup.blur_radius=30
+  popup.background.drawing=on
+  popup.background.color=$ISLAND_COLOR
+  popup.background.corner_radius=10
+  popup.background.border_width=1
+  popup.background.border_color=$ISLAND_BORDER
+)
 # gap <name> <left|right>: empty space between islands
 gap() {
   sketchybar --add item "$1" "$2" \
@@ -65,11 +77,22 @@ island app_island front_app
 source $ITEM_DIR/calendar.sh
 island clock_island calendar
 gap gap_r1 right
-source $ITEM_DIR/battery.sh
-source $ITEM_DIR/volume.sh
-island status_island battery volume
+source $ITEM_DIR/agenda.sh
+island agenda_island agenda agenda.when
 gap gap_r2 right
+source $ITEM_DIR/battery.sh
+island status_island battery
+gap gap_r3 right
+source $ITEM_DIR/volume.sh
+source $ITEM_DIR/mic.sh
+island audio_island volume mic
+gap gap_r4 right
 source $ITEM_DIR/media.sh
 island media_island media
+
+# Switching app or workspace closes an open pop-up (plugins/popup.sh covers the rest)
+sketchybar --add item popup_close right \
+           --set popup_close drawing=off updates=on script="$LAYOUT_DIR/plugins/popup.sh" \
+           --subscribe popup_close front_app_switched aerospace_workspace_change space_change
 
 sketchybar --update
