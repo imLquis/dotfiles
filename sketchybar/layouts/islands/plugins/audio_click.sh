@@ -7,8 +7,8 @@ source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/layouts/islands/plugins/popup.sh"
 ITEM=$1
 case "$ITEM" in
-  volume) TYPE=output ;;
-  mic)    TYPE=input ;;
+  volume) TYPE=output ISLAND=audio_island ;;
+  mic)    TYPE=input ISLAND=mic_island ;;
   *) echo "usage: audio_click.sh <volume|mic> [mute]" >&2; exit 1 ;;
 esac
 MIC_LEVEL="$HOME/.cache/sketchybar_mic_level" # input volume to restore on unmute
@@ -33,7 +33,7 @@ toggle_mute() {
 
 # add_row <n> <text> <color> <click script>
 add_row() {
-  args+=(--add item "$ITEM.device.$1" "popup.$ITEM"
+  args+=(--add item "$ITEM.device.$1" "popup.$ISLAND"
          --set "$ITEM.device.$1" icon.drawing=off
                label="$2" label.color="$3" label.font="$FONT_LABEL"
                label.width=204 label.max_chars=28
@@ -42,7 +42,7 @@ add_row() {
 }
 
 open_popup() {
-  local close="sketchybar --set $ITEM popup.drawing=off" current device color n=0
+  local close="sketchybar --set $ISLAND popup.drawing=off" current device color n=0
   # The volume label has the chosen font (theme.sh font), so rows match it
   FONT_LABEL="$(query volume .label.font)"
   args=()
@@ -69,14 +69,14 @@ open_popup() {
   fi
   sketchybar --remove "/$ITEM\.device\..*/" >/dev/null 2>&1
   [ "${#args[@]}" -gt 0 ] && sketchybar "${args[@]}"
-  show_popup "$ITEM"
+  show_popup "$ISLAND"
 }
 
 if [ "$BUTTON" = right ] || [ "$2" = mute ]; then
   close_popups
   toggle_mute
-elif [ "$(query "$ITEM" .popup.drawing)" = on ]; then
-  sketchybar --set "$ITEM" popup.drawing=off
+elif [ "$(query "$ISLAND" .popup.drawing)" = on ]; then
+  sketchybar --set "$ISLAND" popup.drawing=off
 else
   open_popup
 fi

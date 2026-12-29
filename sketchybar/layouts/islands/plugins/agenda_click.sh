@@ -5,11 +5,11 @@ CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/layouts/islands/plugins/popup.sh"
 source "$CONFIG_DIR/plugins/calendar.sh"
-CLOSE="sketchybar --set agenda popup.drawing=off"
+CLOSE="sketchybar --set agenda_island popup.drawing=off"
 
 # add_row <n> <text> <text color> <dot color> <click script>
 add_row() {
-  args+=(--add item "agenda.today.$1" popup.agenda
+  args+=(--add item "agenda.today.$1" popup.agenda_island
          --set "agenda.today.$1" icon=● icon.font="SF Pro:Regular:9.0" icon.color="$4"
                icon.padding_left=12 icon.padding_right=4
                label="$2" label.color="$3" label.font="$FONT_LABEL"
@@ -56,13 +56,13 @@ open_popup() {
 
   sketchybar --remove '/agenda\.today\..*/' >/dev/null 2>&1
   sketchybar "${args[@]}"
-  show_popup agenda
+  show_popup agenda_island
 }
 
 if [ "$BUTTON" = right ]; then
   $CLOSE
   cal_open
-elif [ "$(query agenda .popup.drawing)" = on ]; then
+elif [ "$(query agenda_island .popup.drawing)" = on ]; then
   $CLOSE
 else
   open_popup

@@ -1,5 +1,4 @@
 #!/bin/bash
-[ "$SENDER" = "mouse.exited.global" ] && { sketchybar --set battery popup.drawing=off; exit 0; }
 CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 source "$CONFIG_DIR/colors.sh"
 INFO_B="$(pmset -g batt)"

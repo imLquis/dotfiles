@@ -8,12 +8,9 @@ sketchybar --add item battery right \
                          icon.padding_left=10 \
                          label.color=$GREY_3 \
                          label.padding_right=10 \
-                         "${ISLAND_POPUP[@]}" \
-                         popup.align=center \
-                         popup.horizontal=on \
                          script="$LAYOUT_DIR/plugins/battery.sh" \
                          click_script="$CLICK" \
-           --subscribe battery system_woke power_source_change mouse.exited.global
+           --subscribe battery system_woke power_source_change
 
 mode=(
   icon.font="SF Pro:Semibold:15.0"
@@ -22,7 +19,10 @@ mode=(
   icon.color=$GREY_2
   label.drawing=off
 )
-sketchybar --add item battery.low popup.battery \
-           --set battery.low "${mode[@]}" icon=􀥲 click_script="$CLICK 1" \
-           --add item battery.normal popup.battery \
-           --set battery.normal "${mode[@]}" icon=􀋦 click_script="$CLICK 0"
+# Called by bar.sh once the island exists
+battery_popup() {
+  sketchybar --add item battery.low popup.status_island \
+             --set battery.low "${mode[@]}" icon=􀥲 click_script="$CLICK 1" \
+             --add item battery.normal popup.status_island \
+             --set battery.normal "${mode[@]}" icon=􀋦 click_script="$CLICK 0"
+}

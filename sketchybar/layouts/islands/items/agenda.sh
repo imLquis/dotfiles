@@ -21,8 +21,7 @@ sketchybar --add item agenda.when right \
                         label.max_chars=24 \
                         scroll_texts=on \
                         label.scroll_duration=150 \
-                        "${ISLAND_POPUP[@]}" \
                         update_freq=60 \
                         script="$LAYOUT_DIR/plugins/agenda.sh" \
                         click_script="$CLICK" \
-           --subscribe agenda calendar_update system_woke mouse.exited.global
+           --subscribe agenda calendar_update system_woke

@@ -48,10 +48,11 @@ island() {
     background.border_width=1 \
     background.border_color=$ISLAND_BORDER
 }
-# Pop-up style shared by all islands that have one
+# Pop-up style shared by all islands that have one. The islands (brackets) own the
+# pop-ups, not the items in them, so each opens centred under its whole island.
 ISLAND_POPUP=(
-  popup.align=right
-  popup.y_offset=6
+  popup.align=center
+  popup.y_offset=2
   popup.height=28
   popup.blur_radius=30
   popup.background.drawing=on
@@ -60,6 +61,12 @@ ISLAND_POPUP=(
   popup.background.border_width=1
   popup.background.border_color=$ISLAND_BORDER
 )
+# popup_on <island> [popup settings...]: give an island a pop-up
+popup_on() {
+  local name=$1
+  shift
+  sketchybar --set "$name" "${ISLAND_POPUP[@]}" "$@"
+}
 # gap <name> <left|right>: empty space between islands
 gap() {
   sketchybar --add item "$1" "$2" \
@@ -79,16 +86,26 @@ island clock_island calendar
 gap gap_r1 right
 source $ITEM_DIR/agenda.sh
 island agenda_island agenda agenda.when
+popup_on agenda_island
 gap gap_r2 right
 source $ITEM_DIR/battery.sh
 island status_island battery
+popup_on status_island popup.horizontal=on
+battery_popup
 gap gap_r3 right
 source $ITEM_DIR/volume.sh
 source $ITEM_DIR/mic.sh
 island audio_island volume mic
+popup_on audio_island
+volume_popup
+# An island has one pop-up, so the mic's sits on an invisible twin of this one
+sketchybar --add bracket mic_island volume mic --set mic_island background.drawing=off
+popup_on mic_island
 gap gap_r4 right
 source $ITEM_DIR/media.sh
 island media_island media
+popup_on media_island popup.horizontal=on
+media_popup
 
 # Switching app or workspace closes an open pop-up (plugins/popup.sh covers the rest)
 sketchybar --add item popup_close right \

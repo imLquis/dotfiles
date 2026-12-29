@@ -1,7 +1,6 @@
 #!/bin/bash
 # Runs for the volume item and for the slider in its pop-up
 case "$SENDER" in
-  mouse.exited.global) sketchybar --set volume popup.drawing=off; exit 0 ;;
   mouse.clicked)
     osascript -e "set volume output volume $PERCENTAGE" -e 'set volume output muted false'
     exit 0 ;;

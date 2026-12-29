@@ -11,12 +11,9 @@ sketchybar --add item media right \
                        label.max_chars=30 \
                        label.padding_right=10 \
                        scroll_texts=on \
-                       "${ISLAND_POPUP[@]}" \
-                       popup.align=center \
-                       popup.horizontal=on \
                        script="$LAYOUT_DIR/plugins/media.sh" \
-                       click_script="$LAYOUT_DIR/plugins/popup.sh toggle media" \
-           --subscribe media music_change mouse.exited.global
+                       click_script="$LAYOUT_DIR/plugins/popup.sh toggle media_island" \
+           --subscribe media music_change
 
 NP="$PLUGIN_DIR/nowplaying.sh"
 ctl=(
@@ -25,9 +22,12 @@ ctl=(
   icon.padding_right=14
   label.drawing=off
 )
-sketchybar --add item media.prev popup.media \
-           --set media.prev "${ctl[@]}" icon=􀊎 click_script="$NP prev" \
-           --add item media.play popup.media \
-           --set media.play "${ctl[@]}" icon=􀊆 click_script="$NP toggle" \
-           --add item media.next popup.media \
-           --set media.next "${ctl[@]}" icon=􀊐 click_script="$NP next"
+# Called by bar.sh once the island exists
+media_popup() {
+  sketchybar --add item media.prev popup.media_island \
+             --set media.prev "${ctl[@]}" icon=􀊎 click_script="$NP prev" \
+             --add item media.play popup.media_island \
+             --set media.play "${ctl[@]}" icon=􀊆 click_script="$NP toggle" \
+             --add item media.next popup.media_island \
+             --set media.next "${ctl[@]}" icon=􀊐 click_script="$NP next"
+}

@@ -10,13 +10,13 @@ MODE=$1
 
 if [ -z "$MODE" ] && [ "$BUTTON" != right ]; then
   "$CONFIG_DIR/layouts/islands/plugins/battery.sh" # it may have changed in System Settings
-  toggle_popup battery
+  toggle_popup status_island
   exit 0
 fi
 
 NOW="$(pmset -g | awk '$1 == "lowpowermode" { print $2 }')"
 [ -n "$MODE" ] || MODE=$(( ! ${NOW:-0} ))
-sketchybar --set battery popup.drawing=off
+close_popups
 if [ "$MODE" != "$NOW" ]; then
   if pmset -g batt | grep -q 'AC Power'; then SOURCE=-c; else SOURCE=-b; fi
   sudo -n /usr/bin/pmset $SOURCE lowpowermode "$MODE" 2>/dev/null ||

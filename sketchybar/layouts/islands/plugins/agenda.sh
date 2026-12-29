@@ -1,6 +1,5 @@
 #!/bin/bash
 # Agenda island: shows the calendar helper's current / next event (see items/agenda.sh)
-[ "$SENDER" = "mouse.exited.global" ] && { sketchybar --set agenda popup.drawing=off; exit 0; }
 CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/plugins/calendar.sh"
