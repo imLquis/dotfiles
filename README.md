@@ -1,10 +1,13 @@
 # dotfiles
 
 My macOS desktop: tiling windows with **OmniWM**, the bar and panels of
-[**islet**](https://github.com/imLquis/islet) (my own project, in Swift), a **JankyBorders**
+[**islet**](https://github.com/imLquis/islet) (I had claude built this, because sketchybar did not enable the type of animations i was envisioning), a **JankyBorders**
 outline around the focused window, and the config for the **Rex** terminal.
 
 Bar and border follow the wallpaper, and switch between light and dark with macOS.
+
+Another piece of software I really enjoy using is `Elegante` to change my wallpapers:
+[Elegante](https://github.com/Tanishquasar/elegante)
 
 ## Contents
 
@@ -80,42 +83,35 @@ longer use it, and nothing above needs it, but both configs are still here to ta
 
 ## Keys
 
-A big struggle I had, on my german keyboard Layout with aersopace:
+A big struggle I had, on my german keyboard Layout with Window Managers:
+They usually rely on `opt+<number>` to swap spaces.
+In the german keyboard layout i need those keys for brackets and similar things, so I cant use that.
 
-AeroSpace uses a Hyper Key (`Ctrl-Alt-Cmd`, written `ctrl-alt-cmd` in
-`aerospace.toml`) as its main modifier. I use Tinycast's Hyper Key on
+The fix:
+
+Window Manager now use a Hyper Key (`Ctrl-Alt-Cmd`, written `ctrl-alt-cmd` in
+their configs as its main modifier. I use Tinycast's Hyper Key on
 Right Command with **Include Shift** off, so `Hyper-Shift` shortcuts still work. Keys are mapped by US key positions
 (`key-mapping.preset = 'qwerty'`), so on other layouts some keys sit elsewhere:
 on a German keyboard `;` is `Ö`.
 
-| Keys                        | Action                                   |
-| --------------------------- | ---------------------------------------- |
-| `Hyper-H/J/K/L`          | Focus left / down / up / right           |
-| `Alt-Shift-H/J/K/L`         | Move the window left / down / up / right |
-| `Hyper-1…9`              | Go to workspace 1–9                      |
-| `Hyper-Shift-1…9`        | Move the window to workspace 1–9         |
-| `Hyper-Tab`              | Previous workspace                       |
-| `Hyper-Shift-Tab`        | Move the workspace to the next monitor   |
-| `Hyper-/`                | Tiles layout, horizontal / vertical      |
-| `Hyper-,`                | Accordion layout, horizontal / vertical  |
-| `Hyper-F`                | Float / tile the window                  |
+| Keys                  | Action                                   |
+| --------------------- | ---------------------------------------- |
+| `Hyper-H/J/K/L`       | Focus left / down / up / right           |
+| `Hyper-Shift-H/J/K/L` | Move the window left / down / up / right |
+| `Hyper-1…9`           | Go to workspace 1–9                      |
+| `Hyper-Shift-1…9`     | Move the window to workspace 1–9         |
+| `Hyper-Tab`           | Previous workspace                       |
+| `Hyper-Shift-Tab`     | Move the workspace to the next monitor   |
+| `Hyper-/`             | Tiles layout, horizontal / vertical      |
+| `Hyper-,`             | Accordion layout, horizontal / vertical  |
+| `Hyper-F`             | Float / tile the window                  |
 | `Hyper--` / `Hyper-=` | Shrink / grow the window                 |
-| `Hyper-M`                | Main window width 2/3 ↔ 1/2              |
-| `Hyper-Shift-M`          | Main + stack layout on / off             |
-| `Hyper-Shift-;`          | Service mode (below)                     |
-
-### Main + stack
-
-`aerospace/main-stack.sh` gives every workspace a main window on the left (2/3 of the
-width) with the other windows stacked on the right. `Hyper-M` switches the main
-window between 2/3 and 1/2 for the current workspace; `Hyper-Shift-M` turns the
-whole thing off for AeroSpace's normal even tiling. Gaps are 20 px everywhere; change
-`side=` in `sketchybar/layouts/default.gaps` and the `gaps.*` lines in
-`aerospace.toml` together.
 
 ### Rex
 
 Just the best terminal, i have used, its truly an amazing piece of software.
+I especially love using ctrl-a like a leaderkey for moving around !
 
 ## Credits
 
