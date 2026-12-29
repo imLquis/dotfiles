@@ -17,10 +17,10 @@ local hotkeys = {
     { id = "focus.right", binding = HYPER .. "L" },
 
     -- Move window (onto a neighbouring tile it joins that tile as a tab)
-    { id = "move.left", binding = "Option+Shift+H" },
-    { id = "move.down", binding = "Option+Shift+J" },
-    { id = "move.up", binding = "Option+Shift+K" },
-    { id = "move.right", binding = "Option+Shift+L" },
+    { id = "move.left", binding = HYPER .. "Shift+H" },
+    { id = "move.down", binding = HYPER .. "Shift+J" },
+    { id = "move.up", binding = HYPER .. "Shift+K" },
+    { id = "move.right", binding = HYPER .. "Shift+L" },
 
     -- Size and layout
     { id = "resizeFocusedWindow.shrink", binding = HYPER .. "Minus" },
