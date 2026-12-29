@@ -1,0 +1,19 @@
+{
+  "font" : "BlexMono Nerd Font Mono",
+  "layout" : "frame",
+  "manageGaps" : true,
+  "switches" : [
+    {
+      "command" : "~/.config/.dotfiles/grain/grain.sh",
+      "name" : "Grain",
+      "process" : "grain",
+      "symbol" : "circle.dotted"
+    },
+    {
+      "command" : "~/.config/.dotfiles/veil/veil.sh",
+      "name" : "Transparency",
+      "process" : "veil",
+      "symbol" : "square.on.square.dashed"
+    }
+  ]
+}
