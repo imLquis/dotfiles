@@ -5,9 +5,8 @@
 // desktop it blends the wallpaper with itself, so nothing changes there. It sits
 // below menus and the grain overlay.
 //
-// The wallpaper is blurred once, when it is loaded. There are no timers: it only
-// checks for a new wallpaper when an app is activated, the Space changes or
-// displays change.
+// Wallpaper changes are watched to reaply quickly when wallpaper changes
+// This is needed to prevent double-exposure wallpapers
 //
 // Usage: veil [--opacity 0.06] [--blur 8]
 //   --opacity  how see-through windows look, 0..1 (default 0.06)
@@ -56,6 +55,7 @@ final class Veil: NSObject, NSApplicationDelegate {
     let blur = max(option("--blur").flatMap(Double.init) ?? 8, 0)
     var windows: [NSWindow] = []
     var shown: [URL?] = []
+    var watcher: DispatchSourceFileSystemObject?
 
     func applicationDidFinishLaunching(_ n: Notification) {
         rebuild()
@@ -67,7 +67,22 @@ final class Veil: NSObject, NSApplicationDelegate {
             NSWorkspace.shared.notificationCenter.addObserver(
                 self, selector: #selector(refresh), name: name, object: nil)
         }
+        watchWallpaper()
     }
+
+    func watchWallpaper() {
+            let store = FileManager.default.homeDirectoryForCurrentUser
+                .appendingPathComponent("Library/Application Support/com.apple.wallpaper/store")
+            let fd = open(store.path, O_EVTONLY)
+            guard fd >= 0 else { return }
+            let source = DispatchSource.makeFileSystemObjectSource(
+                fileDescriptor: fd, eventMask: [.write, .rename], queue: .main
+            )
+            source.setEventHandler { [weak self] in self?.refresh() }
+            source.setCancelHandler { close(fd) }
+            source.resume()
+            watcher = source
+        }
 
     func wallpapers() -> [URL?] {
         NSScreen.screens.map { NSWorkspace.shared.desktopImageURL(for: $0) }
@@ -77,6 +92,7 @@ final class Veil: NSObject, NSApplicationDelegate {
 
     @objc func rebuild() {
         windows.forEach { $0.orderOut(nil) }
+        CATransaction.flush()
         shown = wallpapers()
         windows = zip(NSScreen.screens, shown).compactMap { screen, url in
             guard let url, let img = renderWallpaper(url, for: screen, blur: blur) else { return nil }
