@@ -1,0 +1,8 @@
+# AeroSpace outer gaps with a bar at the top (must match aerospace.toml as committed).
+# theme.sh computes the gaps for bottom / left / right bars from the bar's size.
+top=[{ monitor."built-in" = 10 }, 46]
+bottom=20
+# Gap at every screen edge without a bar (sides, and top/bottom when the bar moves).
+# Keep gaps.inner.* in aerospace.toml at the same value so the space between
+# windows matches the edges.
+side=20

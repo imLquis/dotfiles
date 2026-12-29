@@ -1,0 +1,8 @@
+#!/bin/bash
+sketchybar --add event music_change com.apple.Music.playerInfo
+sketchybar --add item media right \
+           --set media drawing=off icon="󰝚" icon.color=$ACC_MAGENTA \
+                       label.max_chars=26 scroll_texts=on \
+                       script="$PLUGIN_DIR/media.sh" \
+                       click_script="osascript -e 'tell application \"Music\" to playpause'" \
+           --subscribe media music_change

@@ -8,16 +8,17 @@ Bar and border follow the wallpaper, and switch between light and dark with macO
 
 ## Contents
 
-| Folder         | Content                                                                 |
-| -------------- | ----------------------------------------------------------------------- |
-| `omniwm/`      | OmniWM config: gaps, keys, and pop-up apps                              |
-| `islet/`       | islet settings: layout, font, own switches in the control center        |
-| `aerospace/`   | AeroSpace config, plus `main-stack.sh` for a main window + stack layout |
-| `grain/`       | Film grain over the whole screen                                        |
-| `veil/`        | Wallpaper shining through all windows                                   |
-| `tinycast/`    | Scripts to switch grain and transparency                                |
-| `rex/init.lua` | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                 |
-| `nvim/`        | Neovim config based on LazyVim, with obsidian.nvim for notes            |
+| Folder         | Content                                                                              |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `omniwm/`      | OmniWM config: gaps, keys, and pop-up apps                                           |
+| `islet/`       | islet settings: layout, font, own switches in the control center                     |
+| `grain/`       | Film grain over the whole screen                                                     |
+| `veil/`        | Wallpaper shining through all windows                                                |
+| `tinycast/`    | Scripts to switch grain and transparency                                             |
+| `rex/init.lua` | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                              |
+| `nvim/`        | Neovim config based on LazyVim, with obsidian.nvim for notes                         |
+| `aerospace/`   | Older setup: AeroSpace config, plus `main-stack.sh` for a main window + stack layout |
+| `sketchybar/`  | Older setup: SketchyBar with 16 layouts and 22 colour themes                         |
 
 ## Install
 
@@ -71,16 +72,11 @@ islet layout next      # or: islands, capsule, full, frame
 The window gaps change with the layout. islet writes the layout into `islet/config.json` and
 the gaps into `omniwm/settings.luau`, so git shows both as changed after a switch.
 
-### AeroSpace instead
+## The older setup: AeroSpace and SketchyBar
 
-The AeroSpace config still works, but without a bar: islet only knows OmniWM.
-
-```bash
-brew install --cask nikitabobko/tap/aerospace
-ln -s ~/.config/.dotfiles/aerospace ~/.config/aerospace
-```
-
-Turn off **Displays have separate Spaces** (System Settings → Desktop & Dock) for it.
+Before OmniWM and islet I used AeroSpace with a SketchyBar in 16 layouts and 22 themes. I no
+longer use it, and nothing above needs it, but both configs are still here to take. See
+[`sketchybar/README.md`](sketchybar/README.md).
 
 ## Keys
 
@@ -113,8 +109,9 @@ on a German keyboard `;` is `Ö`.
 `aerospace/main-stack.sh` gives every workspace a main window on the left (2/3 of the
 width) with the other windows stacked on the right. `Hyper-M` switches the main
 window between 2/3 and 1/2 for the current workspace; `Hyper-Shift-M` turns the
-whole thing off for AeroSpace's normal even tiling. Gaps are 20 px, set by the
-`gaps.*` lines in `aerospace.toml`.
+whole thing off for AeroSpace's normal even tiling. Gaps are 20 px everywhere; change
+`side=` in `sketchybar/layouts/default.gaps` and the `gaps.*` lines in
+`aerospace.toml` together.
 
 ### Rex
 
@@ -122,8 +119,8 @@ Just the best terminal, i have used, its truly an amazing piece of software.
 
 ## Credits
 
-- [OmniWM](https://omniwm.app), [AeroSpace](https://github.com/nikitabobko/AeroSpace) and
-  [JankyBorders](https://github.com/FelixKratz/JankyBorders)
+- [OmniWM](https://omniwm.app), [AeroSpace](https://github.com/nikitabobko/AeroSpace),
+  [SketchyBar](https://github.com/FelixKratz/SketchyBar) and [JankyBorders](https://github.com/FelixKratz/JankyBorders)
 - App icons in the bar: [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
 
 ## License

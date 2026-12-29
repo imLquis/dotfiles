@@ -36,7 +36,8 @@ get() { sed -n "s/^$2 //p" "$1" 2>/dev/null | head -1; }
 put() { { grep -v "^$2 " "$1" 2>/dev/null; echo "$2 $3"; } > "$1.tmp" && mv "$1.tmp" "$1"; }
 ratio() { local r; r=$(get "$RATIOS" "$1"); echo "${r:-$DEFAULT_RATIO}"; }
 
-# gaps.outer.left + gaps.outer.right + gaps.inner.horizontal (plain numbers in the config)
+# gaps.outer.left + gaps.outer.right + gaps.inner.horizontal (plain numbers in the
+# config; theme.sh rewrites the outer ones when the bar moves)
 gap() { sed -n "s/^$1 *= *\([0-9][0-9]*\).*/\1/p" "$CONF" | head -1; }
 
 # Usable width of a monitor, from AppKit. Asking AppKit takes ~0.2 s, so the answer is
