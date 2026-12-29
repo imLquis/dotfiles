@@ -53,11 +53,11 @@ island() {
 ISLAND_POPUP=(
   popup.align=center
   popup.y_offset=2
-  popup.height=28
+  popup.height=34
   popup.blur_radius=30
   popup.background.drawing=on
   popup.background.color=$ISLAND_COLOR
-  popup.background.corner_radius=10
+  popup.background.corner_radius=12
   popup.background.border_width=1
   popup.background.border_color=$ISLAND_BORDER
 )
@@ -79,6 +79,7 @@ source $ITEM_DIR/popups.sh
 gap gap_l1 left
 source $ITEM_DIR/front_app.sh
 island app_island front_app
+popup_on app_island
 
 # -- Right (rightmost first) --
 source $ITEM_DIR/calendar.sh
@@ -93,7 +94,7 @@ popup_on agenda_island
 gap gap_r2 right
 source $ITEM_DIR/battery.sh
 island status_island battery
-popup_on status_island popup.horizontal=on
+popup_on status_island popup.horizontal=on popup.height=44
 battery_popup
 gap gap_r3 right
 source $ITEM_DIR/volume.sh
@@ -107,7 +108,7 @@ popup_on mic_island
 gap gap_r4 right
 source $ITEM_DIR/media.sh
 island media_island media
-popup_on media_island popup.horizontal=on
+popup_on media_island popup.horizontal=on popup.height=80
 media_popup
 
 # Switching app or workspace closes an open pop-up (plugins/popup.sh covers the rest)

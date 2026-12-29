@@ -1,6 +1,7 @@
 #!/bin/bash
 # Apple Music: always the same width, long titles scroll. Stays while paused,
-# hidden when Music is stopped or closed. Click: previous / play-pause / next.
+# hidden when Music is stopped or closed. Click: cover, song and artist, with
+# previous / play-pause / next.
 sketchybar --add event music_change com.apple.Music.playerInfo
 sketchybar --add item media right \
            --set media drawing=off \
@@ -24,10 +25,16 @@ ctl=(
 )
 # Called by bar.sh once the island exists
 media_popup() {
-  sketchybar --add item media.prev popup.media_island \
+  sketchybar --add item media.song popup.media_island \
+             --set media.song icon.drawing=off label.drawing=off width=250 \
+                              padding_left=0 padding_right=4 \
+                              background.drawing=on background.color=$TRANSPARENT \
+                              background.image.drawing=on background.image.scale=0.5 \
+                              click_script="open -a Music; $LAYOUT_DIR/plugins/popup.sh" \
+             --add item media.prev popup.media_island \
              --set media.prev "${ctl[@]}" icon=􀊎 click_script="$NP prev" \
              --add item media.play popup.media_island \
              --set media.play "${ctl[@]}" icon=􀊆 click_script="$NP toggle" \
              --add item media.next popup.media_island \
-             --set media.next "${ctl[@]}" icon=􀊐 click_script="$NP next"
+             --set media.next "${ctl[@]}" icon=􀊐 icon.padding_right=20 click_script="$NP next"
 }

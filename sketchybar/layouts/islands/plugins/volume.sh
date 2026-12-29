@@ -13,4 +13,4 @@ case $INFO in
 esac
 [ "$(osascript -e 'output muted of (get volume settings)')" = true ] && ICON=􀊣
 sketchybar --set volume icon="$ICON" label="$INFO%" \
-           --set volume.slider slider.percentage="$INFO"
+           --set volume.slider icon="$ICON" label="$INFO%" slider.percentage="$INFO"

@@ -5,8 +5,8 @@
 #
 #   np_read   sets NP_STATE (playing|paused|stopped|off), NP_TITLE, NP_ARTIST,
 #             NP_ALBUM, NP_POS and NP_DUR (whole seconds), NP_PCT (0-100)
-#   np_art    prints the path of the current cover as a 64 px JPEG (cached per
-#             album), or nothing when the track has no artwork
+#   np_art [px]  prints the path of the current cover as a 64 px JPEG, or that
+#             size (cached per album), or nothing when the track has no artwork
 #   np_ctl    toggle | next | prev | seek <percent> | vol <delta>
 
 NP_CACHE="$HOME/.cache/sketchybar"
@@ -49,10 +49,10 @@ np_art() {
   [ -n "$NP_TITLE" ] || return 1
   local key path
   key="$(printf '%s|%s' "$NP_ARTIST" "$NP_ALBUM" | md5 -q)"
-  path="$NP_CACHE/art_$key.jpg"
+  path="$NP_CACHE/art_$key${1:+_$1}.jpg"
   if [ ! -s "$path" ]; then
     mkdir -p "$NP_CACHE"
-    find "$NP_CACHE" -maxdepth 1 -name 'art_*.jpg' ! -name "art_$key.jpg" -delete 2>/dev/null
+    find "$NP_CACHE" -maxdepth 1 -name 'art_*.jpg' ! -name "art_$key*.jpg" -delete 2>/dev/null
     osascript - "$path.tmp" >/dev/null 2>&1 <<'OSA'
 on run argv
   set p to item 1 of argv
@@ -69,7 +69,7 @@ on run argv
 end run
 OSA
     # Normalise to a 64 px JPEG: layouts scale it (0.375 = 24 pt, 0.28 = 18 pt)
-    [ -s "$path.tmp" ] && sips -s format jpeg -Z 64 "$path.tmp" --out "$path" >/dev/null 2>&1
+    [ -s "$path.tmp" ] && sips -s format jpeg -Z "${1:-64}" "$path.tmp" --out "$path" >/dev/null 2>&1
     rm -f "$path.tmp"
   fi
   [ -s "$path" ] && echo "$path"

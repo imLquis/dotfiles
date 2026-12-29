@@ -6,6 +6,9 @@
 #   wm.sh list-windows --all | --focused --format '<%{workspace} %{tab} %{app-name}>'
 #   wm.sh workspace <n>
 #   wm.sh workspace-back-and-forth
+#   wm.sh app-windows <app name>    one "<id> <tab> <workspace> <tab> <focused: true or
+#                                   false> <tab> <title>" line per window, by workspace
+#   wm.sh focus-window <id>         go to that window, on whichever workspace it is
 # Windows of pop-up apps (popup lines in omniwm/init.luau) are left out of
 # list-windows --all, as they belong to no workspace. For those, OmniWM only:
 #   wm.sh popups                    one "<slot> <tab> <bundle id>" line per pop-up app
@@ -15,7 +18,16 @@
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 if ! pgrep -xq OmniWM; then
-  case "$1" in popup*) exit 0 ;; esac
+  case "$1" in
+    popup*) exit 0 ;;
+    app-windows)
+      focused="$(aerospace list-windows --focused --format '%{window-id}' 2>/dev/null)"
+      aerospace list-windows --all --format '%{window-id}%{tab}%{workspace}%{tab}%{app-name}%{tab}%{window-title}' |
+        awk -F'\t' -v OFS='\t' -v app="$2" -v f="$focused" \
+          '$3 == app { print $1, $2, ($1 == f ? "true" : "false"), $4 }' | sort -t$'\t' -k2,2
+      exit ;;
+    focus-window) exec aerospace focus --window-id "$2" ;;
+  esac
   exec aerospace "$@"
 fi
 
@@ -41,6 +53,11 @@ case "$1 $2" in
       | (.workspace.rawName // "") as $ws | (.app.name // "") as $app
       | $f | split("%{workspace}") | join($ws) | split("%{tab}") | join("\t")
       | split("%{app-name}") | join($app)' ;;
+  "app-windows "*)
+    query windows | jq -r --arg app "$2" '[.result.payload.windows[] | select(.app.name == $app)]
+      | sort_by(.workspace.number)[] | [.id, .workspace.rawName, .isFocused, .title] | @tsv' ;;
+  "focus-window "*)
+    omniwmctl window navigate "$2" >/dev/null ;;
   "workspace "*)
     omniwmctl command switch-workspace "$2" >/dev/null ;;
   "workspace-back-and-forth "*)

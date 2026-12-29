@@ -1,6 +1,6 @@
 #!/bin/bash
 # Yellow icon: Low Power Mode is on. Left-click: leaf (Low Power Mode) or bolt
-# (normal power), the active one lit. Right-click: switch straight away.
+# (normal power), the active one on a lighter tile. Right-click: switch straight away.
 CLICK="$LAYOUT_DIR/plugins/battery_click.sh"
 sketchybar --add item battery right \
            --set battery update_freq=120 \
@@ -14,9 +14,15 @@ sketchybar --add item battery right \
 
 mode=(
   icon.font="SF Pro:Semibold:15.0"
-  icon.padding_left=14
-  icon.padding_right=14
-  icon.color=$GREY_2
+  icon.padding_left=16
+  icon.padding_right=16
+  icon.color=$GREY_3
+  padding_left=5
+  padding_right=5
+  background.drawing=on
+  background.color=$TRANSPARENT
+  background.height=32
+  background.corner_radius=8
   label.drawing=off
 )
 # Called by bar.sh once the island exists

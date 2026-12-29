@@ -10,9 +10,12 @@ sketchybar --add item volume right \
 
 # Called by bar.sh once the island exists
 volume_popup() {
-  sketchybar --add slider volume.slider popup.audio_island 180 \
-             --set volume.slider icon.drawing=off label.drawing=off \
-                          padding_left=12 padding_right=12 \
+  sketchybar --add slider volume.slider popup.audio_island 166 \
+             --set volume.slider padding_left=0 padding_right=0 \
+                          icon.width=36 icon.align=center \
+                          icon.padding_left=6 icon.padding_right=0 \
+                          label.width=58 label.align=right \
+                          label.padding_right=14 \
                           slider.highlight_color=$GREY_4 \
                           slider.background.color=$GREY_2 \
                           slider.background.height=5 \
