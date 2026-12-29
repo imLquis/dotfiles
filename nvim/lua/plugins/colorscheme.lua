@@ -1,13 +1,12 @@
 -- ~/.config/nvim/lua/plugins/colorscheme.lua
--- Canvas: a dark, brownish-beige paper theme. It is catppuccin.nvim with its
--- mocha palette swapped for the Canvas colours (lua/config/canvas_palette.lua,
--- generated from canvas/palette.json by canvas/build.py), so every plugin
--- integration catppuccin ships keeps working. Same slot names as AnuPpuccin.
+-- OneDark is the default. `:colorscheme catppuccin-macchiato` switches to the muted
+-- theme: catppuccin.nvim with its palette swapped for lua/config/muted_palette.lua
+-- (or config.canvas_palette for the stronger Canvas colours). Plain `catppuccin` is
+-- the stock theme that Neovim itself ships.
 --
--- Transparent background, so the terminal (and its Canvas background) shows
--- through. OneDark is still installed: `:colorscheme onedark` switches back.
+-- Transparent background, so the terminal shows through.
 
-local canvas = require("config.canvas_palette")
+local palette = require("config.muted_palette")
 
 -- Highlight groups forced transparent after any colorscheme loads
 local transparent_groups = {
@@ -67,13 +66,12 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {
-      flavour = "mocha",
+      flavour = "macchiato",
       transparent_background = true,
       term_colors = true,
-      color_overrides = { mocha = canvas },
+      color_overrides = { all = palette }, -- whatever the flavour
       styles = {
         comments = { "italic" }, -- like pencil notes in a margin
         keywords = { "italic" },
@@ -84,7 +82,7 @@ return {
           Comment = { fg = c.overlay2, style = { "italic" } },
           CursorLine = { bg = c.mantle },
           CursorLineNr = { fg = c.lavender, style = { "bold" } },
-          LineNr = { fg = c.surface2 },
+          LineNr = { fg = c.overlay0 },
           Visual = { bg = c.surface1 },
           FloatBorder = { fg = c.surface2 },
           FloatTitle = { fg = c.lavender },
@@ -102,17 +100,12 @@ return {
         }
       end,
     },
-    -- LazyVim applies the colorscheme before lazy.nvim runs this plugin's
-    -- setup, which left the stock mocha colours on screen. Set up, then load.
-    config = function(_, opts)
-      require("catppuccin").setup(opts)
-      vim.cmd.colorscheme("catppuccin")
-    end,
   },
 
   {
     "navarasu/onedark.nvim",
-    lazy = true,
+    lazy = false,
+    priority = 1000,
     opts = {
       style = "deep",
       transparent = true,
@@ -122,10 +115,15 @@ return {
       lualine = { transparent = true },
       diagnostics = { darker = true, undercurl = true, background = false },
     },
+    -- Set up before loading, so the options above apply from the first draw
+    config = function(_, opts)
+      require("onedark").setup(opts)
+      vim.cmd.colorscheme("onedark")
+    end,
   },
 
   {
     "LazyVim/LazyVim",
-    opts = { colorscheme = "catppuccin" },
+    opts = { colorscheme = "onedark" },
   },
 }

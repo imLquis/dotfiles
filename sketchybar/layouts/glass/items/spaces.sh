@@ -8,7 +8,7 @@ sketchybar --remove '/space\..*/'
 sketchybar --remove space_separator 2>/dev/null
 
 # Obtener todos los workspaces disponibles en AeroSpace
-WORKSPACES=$(aerospace list-workspaces --all 2>/dev/null)
+WORKSPACES=$($HOME/.config/sketchybar/plugins/wm.sh list-workspaces --all 2>/dev/null)
 if [ -z "$WORKSPACES" ]; then
   WORKSPACES="1 2 3 4 5 6 7 8 9"
 fi
@@ -27,7 +27,7 @@ for sid in $WORKSPACES; do
                icon.y_offset=0 \
                background.drawing=on \
                drawing=off \
-               click_script="aerospace workspace $sid"
+               click_script="$HOME/.config/sketchybar/plugins/wm.sh workspace $sid"
 done
 
 # Añadir separador de espacios y suscribirlo a eventos de ventanas y workspaces

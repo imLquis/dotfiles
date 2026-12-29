@@ -24,7 +24,7 @@
 # AeroSpace's outer gaps follow the bar: on every layout or position switch the
 # four gaps.outer lines are rewritten (through the symlink) and AeroSpace is
 # reloaded. With a top bar the committed values (layouts/default.gaps) return,
-# so git stays clean.
+# so git stays clean. OmniWM's gaps (omniwm/settings.luau) follow the same way.
 
 SB="$HOME/.config/sketchybar"
 CACHE="$HOME/.cache"
@@ -70,6 +70,22 @@ effective_position() {
 # bar_prop <layout> <property>: first numeric value of e.g. height= in bar.sh
 bar_prop() { sed -n "s/^ *$2=\([0-9]*\).*/\1/p" "$SB/layouts/$1/bar.sh" | head -1; }
 
+# omniwm_gaps <position> <bottom> <left> <right> <side>: the same for OmniWM, which
+# reloads by itself. Its top gap counts from the screen edge, 38 pt above the usable
+# area on a notched display.
+omniwm_gaps() {
+  local conf="$HOME/.config/omniwm/settings.luau" top=$(( $5 + 38 )) tmp
+  [ -e "$conf" ] || return 0
+  [ "$1" = top ] && top=48
+  tmp=$(mktemp)
+  sed -E -e "s/^( *top = )[0-9.]+(, -- theme\.sh)/\1$top\2/" \
+         -e "s/^( *bottom = )[0-9.]+(, -- theme\.sh)/\1$2\2/" \
+         -e "s/^( *left = )[0-9.]+(, -- theme\.sh)/\1$3\2/" \
+         -e "s/^( *right = )[0-9.]+(, -- theme\.sh)/\1$4\2/" "$conf" > "$tmp"
+  cmp -s "$tmp" "$conf" || cat "$tmp" > "$conf"   # write through the symlink
+  rm -f "$tmp"
+}
+
 # apply_gaps <layout> <stored position>: set AeroSpace's outer gaps to fit the bar
 apply_gaps() {
   local layout=$1 pos f conf="" c top bottom left right s h y m tmp
@@ -86,6 +102,7 @@ apply_gaps() {
     left)   top=$s; bottom=$s; left=$(( h + m + 6 )) ;;
     right)  top=$s; bottom=$s; right=$(( h + m + 6 )) ;;
   esac
+  omniwm_gaps "$pos" "$bottom" "$left" "$right" "$s"
   for c in "$HOME/.aerospace.toml" "$HOME/.config/aerospace/aerospace.toml"; do
     [ -e "$c" ] && { conf="$c"; break; }
   done

@@ -1,97 +1,82 @@
 # dotfiles
 
-My macOS desktop: tiling windows with **AeroSpace**, a **SketchyBar** status bar with
-16 layouts and 22 colour themes, a **JankyBorders** outline around the focused window,
-and the config for the **Rex** terminal.
+My macOS desktop: tiling windows with **OmniWM**, the bar and panels of
+[**islet**](https://github.com/imLquis/islet) (my own project, in Swift), a **JankyBorders**
+outline around the focused window, and the config for the **Rex** terminal.
 
-The bar and border can follow your wallpaper: the `auto` theme picks its colours from
-the current wallpaper and switches between light and dark with macOS.
+Bar and border follow the wallpaper, and switch between light and dark with macOS.
 
 ## Contents
 
-| Folder                          | Content                                                                       |
-| ------------------------------- | ----------------------------------------------------------------------------- |
-| `aerospace/`                    | AeroSpace config, plus `main-stack.sh` for a main window + stack layout       |
-| `sketchybar/`                   | The bar: `layouts/` (bar designs), `themes/` (colours), `theme.sh` (switcher) |
-| `sketchybar/plugins/borders.sh` | Starts JankyBorders in the theme's accent colour                              |
-| `rex/init.lua`                  | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                       |
-| `nvim/`                         | Neovim config based on LazyVim, with obsidian.nvim for notes                  |
+| Folder         | Content                                                                              |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `omniwm/`      | OmniWM config: gaps, keys, and pop-up apps                                           |
+| `islet/`       | islet settings: layout, font, own switches in the control center                     |
+| `grain/`       | Film grain over the whole screen                                                     |
+| `veil/`        | Wallpaper shining through all windows                                                |
+| `tinycast/`    | Scripts to switch grain and transparency                                             |
+| `rex/init.lua` | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                              |
+| `nvim/`        | Neovim config based on LazyVim, with obsidian.nvim for notes                         |
+| `aerospace/`   | Older setup: AeroSpace config, plus `main-stack.sh` for a main window + stack layout |
+| `sketchybar/`  | Older setup: SketchyBar with 16 layouts and 22 colour themes                         |
 
 ## Install
 
 1. Install the tools:
 
    ```bash
-   brew install --cask nikitabobko/tap/aerospace
-   brew tap FelixKratz/formulae
-   brew install sketchybar borders jq fzf
-   brew install --cask font-sketchybar-app-font font-sf-pro font-departure-mono-nerd-font
+   brew install --cask omniwm
+   brew install FelixKratz/formulae/borders jq
+   brew install --cask font-sketchybar-app-font font-blex-mono-nerd-font
    ```
 
-   `jq` is used by several bar items, `fzf` only by the interactive theme picker.
-   The `auto` theme also needs `python3` (the one that comes with Xcode's command line
-   tools is enough).
-
-2. Clone the repo and link the folders into `~/.config`:
+2. Clone the repo and link the configs into `~/.config`:
 
    ```bash
    git clone https://github.com/imLquis/dotfiles.git ~/.config/.dotfiles
-   ln -s ~/.config/.dotfiles/aerospace ~/.config/aerospace
-   ln -s ~/.config/.dotfiles/sketchybar ~/.config/sketchybar
+   ln -s ~/.config/.dotfiles/islet ~/.config/islet
    ln -s ~/.config/.dotfiles/nvim ~/.config/nvim
-   mkdir -p ~/.config/rex && ln -s ~/.config/.dotfiles/rex/init.lua ~/.config/rex/init.lua
+   mkdir -p ~/.config/omniwm ~/.config/rex
+   ln -s ~/.config/.dotfiles/omniwm/init.luau ~/.config/omniwm/init.luau
+   ln -s ~/.config/.dotfiles/omniwm/settings.luau ~/.config/omniwm/settings.luau
+   ln -s ~/.config/.dotfiles/rex/init.lua ~/.config/rex/init.lua
    ```
 
-   Back up any existing `~/.config/aerospace`, `~/.config/sketchybar` or `~/.config/nvim` first.
+   Back up any existing configs with these names first. The monitors in
+   `omniwm/settings.luau` are placeholders: copy `.env.example` to `.env`, fill in yours, and
+   run `./env.sh setup`.
 
-3. Start everything:
+3. Build and start [islet](https://github.com/imLquis/islet); its README has the details:
 
    ```bash
-   brew services start sketchybar
-   open -a AeroSpace
+   git clone https://github.com/imLquis/islet.git ~/islet
+   ~/islet/scripts/build.sh
+   open -a OmniWM
+   open ~/islet/build/Islet.app
+   ~/islet/build/Islet.app/Contents/MacOS/islet login on
    ```
 
-   AeroSpace asks for Accessibility access on first start. JankyBorders is started by
-   the bar, so it needs nothing else.
+   OmniWM asks for Accessibility access on first start. islet starts JankyBorders.
 
-4. Recommended macOS settings for AeroSpace: turn off **Displays have separate Spaces**
-   (System Settings → Desktop & Dock), and set the menu bar to hide automatically so
-   SketchyBar can take its place.
+4. Set the menu bar to hide automatically, so islet can take its place.
 
 ## Switching the bar's look
 
-```bash
-~/.config/sketchybar/theme.sh                    # pick a colour theme (fzf)
-~/.config/sketchybar/theme.sh <name> | next      # switch theme
-~/.config/sketchybar/theme.sh layout             # pick a layout (fzf)
-~/.config/sketchybar/theme.sh layout <name>      # switch layout
-~/.config/sketchybar/theme.sh position <auto|top|bottom|left|right>
-~/.config/sketchybar/theme.sh font               # pick the text font (fzf, all installed fonts)
-~/.config/sketchybar/theme.sh font <family>      # e.g. "SF Pro Rounded"; layout = the layout's own
-~/.config/sketchybar/theme.sh font next | list   # cycle a short list (FONT_CYCLE in plugins/font.sh)
-```
-
-The font switch changes every text label in any layout and keeps its weight and size; a
-font without that weight gets its closest one. Icons keep their own fonts.
-
-I use the folling aliases:
+In islet's control center, or:
 
 ```bash
-alias sbt='~/.config/sketchybar/theme.sh'
-alias sbl='~/.config/sketchybar/theme.sh layout'
-alias sbp='~/.config/sketchybar/theme.sh position'
-alias sbf='~/.config/sketchybar/theme.sh font'
+alias islet=~/islet/build/Islet.app/Contents/MacOS/islet
+islet layout next      # or: islands, capsule, full, frame
 ```
 
-**Layouts:** bento, capsule, glass, horns, hud, i3bar, islands, monitor, pebble, pixel,
-polybar, sidebar, statusline, taskbar, waybar, zen.
+The window gaps change with the layout. islet writes the layout into `islet/config.json` and
+the gaps into `omniwm/settings.luau`, so git shows both as changed after a switch.
 
-**Themes:** auto (follows the wallpaper), amber, blue, catppuccin, dimmed,
-dragon, everforest, gray, green, gruvbox, i3, nord, onedark, orange, phosphor,
-purple, red, rosepine, teal, tokyonight, yellow, zenwritten.
+## The older setup: AeroSpace and SketchyBar
 
-Your choices are saved in `~/.cache`, not in the repo. When the bar moves, AeroSpace's
-window gaps move with it.
+Before OmniWM and islet I used AeroSpace with a SketchyBar in 16 layouts and 22 themes. I no
+longer use it, and nothing above needs it, but both configs are still here to take. See
+[`sketchybar/README.md`](sketchybar/README.md).
 
 ## Keys
 
@@ -134,9 +119,8 @@ Just the best terminal, i have used, its truly an amazing piece of software.
 
 ## Credits
 
-- [AeroSpace](https://github.com/nikitabobko/AeroSpace),
-  [SketchyBar](https://github.com/FelixKratz/SketchyBar) and
-  [JankyBorders](https://github.com/FelixKratz/JankyBorders)
+- [OmniWM](https://omniwm.app), [AeroSpace](https://github.com/nikitabobko/AeroSpace),
+  [SketchyBar](https://github.com/FelixKratz/SketchyBar) and [JankyBorders](https://github.com/FelixKratz/JankyBorders)
 - App icons in the bar: [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
 
 ## License

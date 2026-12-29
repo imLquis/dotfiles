@@ -13,6 +13,6 @@ sketchybar --add item h_l.pad_in q --set h_l.pad_in icon.drawing=off label.drawi
            --set h_l.ws icon.drawing=off \
                         label.color=$WHITE \
                         script="$LAYOUT_DIR/plugins/ws.sh" \
-                        click_script="aerospace workspace-back-and-forth" \
+                        click_script="$HOME/.config/sketchybar/plugins/wm.sh workspace-back-and-forth" \
            --subscribe h_l.ws aerospace_workspace_change space_windows_change system_woke \
            --add item h_l.pad_out q --set h_l.pad_out icon.drawing=off label.drawing=off padding_left=5 padding_right=5

@@ -14,11 +14,11 @@ source "$CONFIG_DIR/plugins/icon_map_fn.sh"
 # Obtener el workspace enfocado
 FOCUSED="$FOCUSED_WORKSPACE"
 if [ -z "$FOCUSED" ]; then
-  FOCUSED=$(aerospace list-workspaces --focused 2>/dev/null)
+  FOCUSED=$($HOME/.config/sketchybar/plugins/wm.sh list-workspaces --focused 2>/dev/null)
 fi
 
 # Obtener todos los workspaces disponibles
-ALL_WORKSPACES=$(aerospace list-workspaces --all 2>/dev/null)
+ALL_WORKSPACES=$($HOME/.config/sketchybar/plugins/wm.sh list-workspaces --all 2>/dev/null)
 if [ -z "$ALL_WORKSPACES" ]; then
   ALL_WORKSPACES="1 2 3 4 5 6 7 8 9"
 fi
@@ -37,7 +37,7 @@ while IFS=$'\t' read -r ws app; do
   icon_map "$app"
   eval "space_icons_${clean_ws}+=\" \$icon_result\""
   eval "space_count_${clean_ws}=\$(( space_count_${clean_ws} + 1 ))"
-done < <(aerospace list-windows --all --format "%{workspace}%{tab}%{app-name}" 2>/dev/null)
+done < <($HOME/.config/sketchybar/plugins/wm.sh list-windows --all --format "%{workspace}%{tab}%{app-name}" 2>/dev/null)
 
 # Construir los comandos para actualizar todos los espacios en una sola invocación
 sketchybar_args=()

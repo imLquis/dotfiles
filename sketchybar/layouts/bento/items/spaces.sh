@@ -3,7 +3,7 @@
 # is brighter. Empty, unfocused workspaces are hidden. Click to switch.
 sketchybar --add event aerospace_workspace_change 2>/dev/null
 
-WORKSPACES=$(aerospace list-workspaces --all 2>/dev/null)
+WORKSPACES=$($HOME/.config/sketchybar/plugins/wm.sh list-workspaces --all 2>/dev/null)
 [ -z "$WORKSPACES" ] && WORKSPACES="1 2 3 4 5 6 7 8 9"
 for sid in $WORKSPACES; do
   sketchybar --add item space."$sid" left \
@@ -13,7 +13,7 @@ for sid in $WORKSPACES; do
                    label.font="sketchybar-app-font:Regular:13.0" \
                    label.y_offset=-1 \
                    background.drawing=on \
-                   click_script="aerospace workspace $sid"
+                   click_script="$HOME/.config/sketchybar/plugins/wm.sh workspace $sid"
 done
 
 sketchybar --add item space_watch left \
