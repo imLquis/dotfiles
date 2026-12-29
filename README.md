@@ -4,7 +4,8 @@ My macOS desktop: tiling windows with **OmniWM**, the bar and panels of
 [**islet**](https://github.com/imLquis/islet) (I had claude built this, because sketchybar did not enable the type of animations i was envisioning), a **JankyBorders**
 outline around the focused window, and the config for the **Rex** terminal.
 
-Bar and border follow the wallpaper, and switch between light and dark with macOS.
+Everything takes its colours from the wallpaper, see [Colours](#colours). Bar and border also
+switch between light and dark with macOS.
 
 Another piece of software I really enjoy using is `Elegante` to change my wallpapers:
 [Elegante](https://github.com/Tanishquasar/elegante)
@@ -15,10 +16,12 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 | -------------- | ------------------------------------------------------------------------------------ |
 | `omniwm/`      | OmniWM config: gaps, keys, and pop-up apps                                           |
 | `islet/`       | islet settings: layout, font, own switches in the control center                     |
+| `wallpaper/`   | Colours from the wallpaper, for all the apps below                                   |
 | `grain/`       | Film grain over the whole screen                                                     |
 | `veil/`        | Wallpaper shining through all windows                                                |
 | `tinycast/`    | Scripts to switch grain and transparency                                             |
 | `rex/init.lua` | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                              |
+| `fastfetch/`   | fastfetch: the wallpaper as pixel art, and system info in its colours                |
 | `nvim/`        | Neovim config based on LazyVim, with obsidian.nvim for notes                         |
 | `aerospace/`   | Older setup: AeroSpace config, plus `main-stack.sh` for a main window + stack layout |
 | `sketchybar/`  | Older setup: SketchyBar with 16 layouts and 22 colour themes                         |
@@ -29,7 +32,7 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 
    ```bash
    brew install --cask omniwm
-   brew install FelixKratz/formulae/borders jq
+   brew install FelixKratz/formulae/borders jq fastfetch btop
    brew install --cask font-sketchybar-app-font font-blex-mono-nerd-font
    ```
 
@@ -39,6 +42,7 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
    git clone https://github.com/imLquis/dotfiles.git ~/.config/.dotfiles
    ln -s ~/.config/.dotfiles/islet ~/.config/islet
    ln -s ~/.config/.dotfiles/nvim ~/.config/nvim
+   ln -s ~/.config/.dotfiles/fastfetch ~/.config/fastfetch
    mkdir -p ~/.config/omniwm ~/.config/rex
    ln -s ~/.config/.dotfiles/omniwm/init.luau ~/.config/omniwm/init.luau
    ln -s ~/.config/.dotfiles/omniwm/settings.luau ~/.config/omniwm/settings.luau
@@ -59,9 +63,41 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
    ~/islet/build/Islet.app/Contents/MacOS/islet login on
    ```
 
-   OmniWM asks for Accessibility access on first start. islet starts JankyBorders.
+   OmniWM asks for Accessibility access on first start.
 
-4. Set the menu bar to hide automatically, so islet can take its place.
+4. Let the colours follow the wallpaper, now and after every login. This also starts
+   JankyBorders. Building it needs the Xcode command line tools.
+
+   ```bash
+   ~/.config/.dotfiles/wallpaper/wallpaper.sh on
+   ```
+
+5. Set the menu bar to hide automatically, so islet can take its place.
+
+## Colours
+
+`wallpaper/` notices a new wallpaper (or light/dark mode), works out the colours and hands each
+app its file. Open windows change along.
+
+| App           | What it gets                                | To set up once                                                   |
+| ------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+| islet         | `~/.config/islet/colors.json`               |                                                                  |
+| JankyBorders  | the border's colour                         |                                                                  |
+| Neovim        | OneDark in the wallpaper's colours          |                                                                  |
+| fastfetch     | the wallpaper as pixel art                  |                                                                  |
+| Rex           | the theme `rex-wallpaper`                   | turn on Remote Control in its settings                           |
+| Zed           | the theme `Wallpaper`                       | `"theme": "Wallpaper"` in its settings                           |
+| btop          | the theme `wallpaper`                       | `color_theme = "wallpaper"` and `truecolor = true` in `btop.conf` |
+| Obsidian      | the CSS snippet `wallpaper-colors`          | turn the snippet on; made for the AnuPpuccin theme               |
+| Zen           | `chrome/zen-wallpaper.css` in the profile   | use its `--canvas-*` colours in `userChrome.css`                 |
+
+```bash
+wallpaper/wallpaper.sh sync   # make the colours anew
+wallpaper/wallpaper.sh off    # stop, also after login
+```
+
+To add an app, write its format in `wallpaper/themes.py` and its place in `wallpaper/sync.sh`.
+What went wrong the last time is in `~/.cache/wallpaper/sync.log`.
 
 ## Switching the bar's look
 

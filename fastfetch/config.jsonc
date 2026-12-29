@@ -1,0 +1,46 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  // The wallpaper as pixel art, made by wallpaper/sync.sh when it changes. Colours are the
+  // terminal's own, which come from the wallpaper too. Width and height must both be set, or
+  // fastfetch clears the screen first; sync.sh makes the picture to fit 32x18.
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.cache/wallpaper/wallpaper.png",
+    "width": 32,
+    "height": 18,
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "",
+    "key": { "width": 8 },
+    "color": { "keys": "bright_black", "title": "white" },
+    "size": { "ndigits": 0, "maxPrefix": "GB" }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "{#1}{user-name}" },
+    "break",
+
+    { "type": "os", "key": "os", "keyColor": "yellow", "format": "macOS {version}" },
+    { "type": "host", "key": "mac", "keyColor": "yellow", "format": "{name~0,11}" },
+    { "type": "uptime", "key": "up", "keyColor": "yellow", "format": "{days}d {hours}h {minutes}m" },
+    { "type": "packages", "key": "brew", "keyColor": "yellow", "format": "{brew-all}" },
+    "break",
+
+    { "type": "cpu", "key": "chip", "keyColor": "green", "format": "{name}" },
+    { "type": "memory", "key": "mem", "keyColor": "green", "format": "{used} / {total}" },
+    { "type": "disk", "key": "disk", "keyColor": "green", "folders": "/", "format": "{size-used} / {size-total}" },
+    { "type": "battery", "key": "bat", "keyColor": "green", "format": "{capacity}" },
+    "break",
+
+    { "type": "custom", "key": "wm", "keyColor": "blue", "format": "OmniWM" },
+    { "type": "terminal", "key": "term", "keyColor": "blue", "format": "{pretty-name}" },
+    { "type": "shell", "key": "shell", "keyColor": "blue", "format": "{pretty-name}" },
+    { "type": "command", "key": "font", "keyColor": "blue", "text": "defaults read com.superlogical.rex Workspace.terminalFontName" },
+    { "type": "command", "key": "wall", "keyColor": "blue", "text": "~/.config/fastfetch/wallpaper.sh" },
+    // Left out while nothing plays
+    { "type": "media", "key": "song", "keyColor": "magenta", "format": "{title:-32}" },
+    "break",
+    { "type": "custom", "format": "{#31}● {#33}● {#32}● {#36}● {#34}● {#35}●" }
+  ]
+}

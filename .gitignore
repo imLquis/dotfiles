@@ -9,3 +9,6 @@ __pycache__/
 # Written by OmniWM from its current theme
 nvim/colors/omniwm.lua
 nvim/lua/omniwm.lua
+
+# Written by wallpaper/sync.sh from the current wallpaper
+islet/colors.json

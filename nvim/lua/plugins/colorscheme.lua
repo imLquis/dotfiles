@@ -1,5 +1,6 @@
 -- ~/.config/nvim/lua/plugins/colorscheme.lua
--- OneDark is the default. `:colorscheme catppuccin-macchiato` switches to the muted
+-- OneDark is the default, in the colours of the wallpaper: wallpaper/sync.sh writes them, and
+-- open Neovims change along. Without that file it is plain OneDark. `:colorscheme catppuccin-macchiato` switches to the muted
 -- theme: catppuccin.nvim with its palette swapped for lua/config/muted_palette.lua
 -- (or config.canvas_palette for the stronger Canvas colours). Plain `catppuccin` is
 -- the stock theme that Neovim itself ships.
@@ -62,6 +63,26 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   end,
 })
 
+-- The wallpaper's colours in OneDark's slots
+local wallpaper = vim.fn.expand("~/.cache/wallpaper/nvim.lua")
+local function wallpaper_colors()
+  local ok, colors = pcall(dofile, wallpaper)
+  return ok and type(colors) == "table" and colors or {}
+end
+
+-- Take new ones over while Neovim runs. Watches the folder, as the file gets replaced.
+local function follow_wallpaper()
+  local watcher = vim.uv.new_fs_event()
+  if not watcher or not vim.uv.fs_stat(vim.fs.dirname(wallpaper)) then return end
+  watcher:start(vim.fs.dirname(wallpaper), {}, function(_, name)
+    if name ~= vim.fs.basename(wallpaper) then return end
+    vim.schedule(function()
+      require("onedark").setup({ colors = wallpaper_colors() })
+      if vim.g.colors_name == "onedark" then vim.cmd.colorscheme("onedark") end
+    end)
+  end)
+end
+
 return {
   {
     "catppuccin/nvim",
@@ -117,8 +138,11 @@ return {
     },
     -- Set up before loading, so the options above apply from the first draw
     config = function(_, opts)
+      opts.colors = wallpaper_colors()
+      opts.highlights = { CursorLineNr = { fg = "$bg_blue" }, FloatTitle = { fg = "$bg_blue" } } -- the accent
       require("onedark").setup(opts)
       vim.cmd.colorscheme("onedark")
+      follow_wallpaper()
     end,
   },
 
