@@ -54,9 +54,6 @@ automatically-unhide-macos-hidden-apps = false
 # This config option is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-exec-on-workspace-change = ['/bin/bash', '-c',
-    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE'
-]
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
@@ -80,8 +77,7 @@ gaps.inner.horizontal = 20
 gaps.inner.vertical =   20
 gaps.outer.left =       20
 gaps.outer.bottom =     20
-# Built-in (notched) display already reserves space for sketchybar; externals need bar height (40) + 6
-gaps.outer.top =        [{ monitor."built-in" = 10 }, 46]
+gaps.outer.top =        [{ monitor."built-in" = 10 }, 20] # less on the built-in one, which starts below the notch
 gaps.outer.right =      20
 
 # 'main' binding mode declaration
@@ -172,9 +168,6 @@ gaps.outer.right =      20
     r = ['flatten-workspace-tree', 'mode main'] # reset layout
     f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
     backspace = ['close-all-windows-but-current', 'mode main']
-    t = ['exec-and-forget /bin/bash ~/.config/sketchybar/theme.sh next', 'mode main'] # next SketchyBar theme
-    l = ['exec-and-forget /bin/bash ~/.config/sketchybar/theme.sh layout next', 'mode main'] # next SketchyBar layout
-    p = ['exec-and-forget /bin/bash ~/.config/sketchybar/theme.sh position next', 'mode main'] # next SketchyBar position (top/bottom; left/right for the sidebar)
     g = ['exec-and-forget /bin/bash ~/.config/.dotfiles/grain/grain.sh', 'mode main'] # grain overlay on/off
     v = ['exec-and-forget /bin/bash ~/.config/.dotfiles/veil/veil.sh', 'mode main'] # wallpaper veil on/off
 

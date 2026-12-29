@@ -47,30 +47,30 @@ return {
         slideWorkspaceSwitches = false, -- needs Screen Recording; switches are instant without it
         workspaceSlideDirection = "horizontal",
         tileSettingsWindow = false,
-        ipcEnabled = true, -- omniwmctl, which SketchyBar uses (sketchybar/plugins/wm.sh)
+        ipcEnabled = true, -- omniwmctl, which islet uses
         workspaceAutoBackAndForth = false,
         animationSpeed = 3,
         animationsEnabled = false,
     },
     workspaceBar = {
-        enabled = false, -- SketchyBar is the bar
+        enabled = false, -- islet is the bar
     },
     borders = {
-        enabled = false, -- JankyBorders draws it in the bar's theme colour (sketchybar/plugins/borders.sh)
+        enabled = false, -- JankyBorders draws it in the wallpaper's colour; islet starts it
         inactiveWindowDimming = {
             enabled = false,
             strength = 0.07,
         },
     },
-    -- Same gaps as AeroSpace. sketchybar/theme.sh rewrites the marked lines when the bar
-    -- moves; top counts from the screen edge, so it includes the 38 pt beside the notch.
+    -- islet rewrites the marked lines when its layout changes. top counts from the screen
+    -- edge, so it includes the 38 pt beside the notch.
     gaps = {
         size = 16,
         outer = {
-            top = 48, -- theme.sh
-            bottom = 16, -- theme.sh
-            left = 16, -- theme.sh
-            right = 16, -- theme.sh
+            top = 48, -- islet
+            bottom = 16, -- islet
+            left = 16, -- islet
+            right = 16, -- islet
         },
         fullscreenUsesOuterGaps = true,
     },
