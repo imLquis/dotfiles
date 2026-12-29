@@ -83,6 +83,9 @@ island app_island front_app
 # -- Right (rightmost first) --
 source $ITEM_DIR/calendar.sh
 island clock_island calendar
+# Lined up with the right edge: centred, the month would not fit on the screen
+popup_on clock_island popup.align=right
+calendar_popup
 gap gap_r1 right
 source $ITEM_DIR/agenda.sh
 island agenda_island agenda agenda.when

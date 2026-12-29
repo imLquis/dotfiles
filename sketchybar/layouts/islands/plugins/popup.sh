@@ -2,7 +2,7 @@
 # Pop-up helpers for the islands. Source it, or run it:
 #   popup.sh toggle <island> open or close a pop-up that needs no other work
 #   popup.sh                 close them all (script of the popup_close item)
-POPUPS="audio_island mic_island agenda_island status_island media_island"
+POPUPS="clock_island audio_island mic_island agenda_island status_island media_island"
 WATCH="$HOME/.config/sketchybar/layouts/islands/plugins/popup_watch.js"
 
 # query <item> <jq filter>: a value from sketchybar --query. Asks again when the
