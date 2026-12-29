@@ -2,6 +2,7 @@
   "font" : "BlexMono Nerd Font Mono",
   "layout" : "frame",
   "manageGaps" : true,
+  "position" : "top",
   "switches" : [
     {
       "command" : "~/.config/.dotfiles/grain/grain.sh",

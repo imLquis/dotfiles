@@ -67,13 +67,14 @@ return {
     gaps = {
         size = 16,
         outer = {
-            top = 18, -- islet
+            top = 42, -- islet
             bottom = 18, -- islet
-            left = 50, -- islet
+            left = 18, -- islet
             right = 18, -- islet
         },
         fullscreenUsesOuterGaps = true,
     },
+    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000001", monitorDisplayUUID = "00000000-0000-4000-8000-000000000001", monitorName = "Monitor 1", outerGapTop = 18, outerGapBottom = 18, outerGapLeft = 50, outerGapRight = 18 } }, -- islet
     focus = {
         followsWindowToMonitor = true, -- follow a window moved to another workspace
     },
@@ -155,10 +156,10 @@ return {
     appTheming = {
         terminalColors = "standard",
         neovim = {
-            enabled = true,
+            enabled = false,
         },
         ghostty = {
-            enabled = true,
+            enabled = false,
         },
     },
     statusBar = {
