@@ -50,7 +50,7 @@ return {
         ipcEnabled = true, -- omniwmctl, which islet uses
         workspaceAutoBackAndForth = false,
         animationSpeed = 3,
-        animationsEnabled = false,
+        animationsEnabled = true,
     },
     workspaceBar = {
         enabled = false, -- islet is the bar
@@ -67,10 +67,10 @@ return {
     gaps = {
         size = 16,
         outer = {
-            top = 48, -- islet
-            bottom = 16, -- islet
-            left = 16, -- islet
-            right = 16, -- islet
+            top = 18, -- islet
+            bottom = 18, -- islet
+            left = 50, -- islet
+            right = 18, -- islet
         },
         fullscreenUsesOuterGaps = true,
     },
@@ -179,6 +179,7 @@ return {
     appearance = {
         tabRailAppIcons = true,
         tabRailPosition = "left",
+        tabRailMode = "hidden",
     },
     dwindle = {
         singleWindowFit = "fill",
