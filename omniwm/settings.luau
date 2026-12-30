@@ -82,7 +82,7 @@ return {
     workspaces = {
         {
             id = "7A1C0DE0-0000-4000-8000-000000000001",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -90,7 +90,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000002",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -98,7 +98,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000003",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -106,7 +106,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000004",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -114,7 +114,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000005",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -122,7 +122,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000006",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -130,7 +130,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000007",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -138,7 +138,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000008",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -146,7 +146,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000009",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -172,10 +172,10 @@ return {
     windowSwitcher = {
         enabled = true,
         optionTab = "disabled",
-        commandTab = "allWorkspaces",
+        commandTab = "activeWorkspace",
         showFooter = true,
-        order = "lastUsed",
-        scope = "allWorkspaces",
+        order = "omniLayout",
+        scope = "activeWorkspace",
     },
     appearance = {
         tabRailAppIcons = true,
@@ -232,5 +232,8 @@ return {
     },
     island = {
         enabled = false,
+    },
+    scratchpads = {
+        autoHide = true,
     },
 }
