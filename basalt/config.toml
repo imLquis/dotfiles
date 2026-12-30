@@ -1,0 +1,15 @@
+theme = "default"
+# Only overrides: everything not listed here keeps basalt's default.
+# Leader is <space> by default, same as LazyVim.
+
+[global]
+key_bindings = [
+  # default is `vi`, which on macOS is plain Vim without the nvim config
+  { key = "<leader>e", command = "exec:nvim %note_path" },
+]
+
+[note_editor]
+key_bindings = [
+  # i on an open note edits it in nvim instead of basalt's own editor
+  { key = "i", command = "exec:nvim %note_path" },
+]
