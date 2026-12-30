@@ -67,13 +67,13 @@ return {
         size = 16,
         outer = {
             top = 42, -- islet
-            bottom = 18, -- islet
-            left = 18, -- islet
-            right = 18, -- islet
+            bottom = 20, -- islet
+            left = 20, -- islet
+            right = 20, -- islet
         },
         fullscreenUsesOuterGaps = true,
     },
-    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000001", monitorDisplayUUID = "00000000-0000-4000-8000-000000000001", monitorName = "Monitor 1", outerGapTop = 18, outerGapBottom = 18, outerGapLeft = 50, outerGapRight = 18 } }, -- islet
+    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000003", monitorDisplayUUID = "00000000-0000-4000-8000-000000000003", monitorName = "Monitor 3", outerGapTop = 48, outerGapBottom = 20, outerGapLeft = 20, outerGapRight = 20 }, { id = "00000000-0000-4000-8000-000000000001", monitorDisplayUUID = "00000000-0000-4000-8000-000000000001", monitorName = "Monitor 1", outerGapTop = 20, outerGapBottom = 20, outerGapLeft = 50, outerGapRight = 20 } }, -- islet
     focus = {
         followsWindowToMonitor = true, -- follow a window moved to another workspace
     },
@@ -81,7 +81,7 @@ return {
     workspaces = {
         {
             id = "7A1C0DE0-0000-4000-8000-000000000001",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -89,7 +89,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000002",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -97,7 +97,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000003",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -105,7 +105,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000004",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -113,7 +113,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000005",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -121,7 +121,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000006",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -129,7 +129,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000007",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -137,7 +137,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000008",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -145,7 +145,7 @@ return {
         },
         {
             id = "7A1C0DE0-0000-4000-8000-000000000009",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "tertiary",
             },
@@ -186,10 +186,11 @@ return {
     },
     gestures = {
         workspaceSwipeEnabled = false,
-        overviewGestureEnabled = false,
-        workspaceSwipeSensitivity = 0.5,
+        overviewGestureEnabled = true,
+        workspaceSwipeSensitivity = 1.4,
         workspaceSwipeAxis = "horizontal",
         scrollEnabled = true,
+        trackpadScrollStyle = "momentum",
     },
     quakeTerminal = {
         provider = "foot",
