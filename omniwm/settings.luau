@@ -23,8 +23,7 @@ local hotkeys = {
     { id = "move.right", binding = HYPER .. "Shift+L" },
 
     -- Size and layout
-    { id = "resizeFocusedWindow.shrink", binding = HYPER .. "Minus" },
-    { id = "resizeFocusedWindow.grow", binding = HYPER .. "Equal" },
+    -- Shrink and grow (Minus, Equal) are in init.luau, as each layout has its own command
     { id = "cycleSizeForward", binding = HYPER .. "Shift+M" }, -- next split ratio (Hyper+M is Music, init.luau)
     { id = "toggleSplit", binding = HYPER .. "Slash" }, -- side by side <-> stacked
     { id = "toggleFocusedWindowFloating", binding = HYPER .. "F" },
