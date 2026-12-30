@@ -23,7 +23,7 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 | `rex/init.lua` | Rex terminal key bindings (tmux-style, prefix `Ctrl-a`)                              |
 | `fastfetch/`   | fastfetch: the wallpaper as pixel art, and system info in its colours                |
 | `nvim/`        | Neovim config based on LazyVim, with obsidian.nvim for notes                         |
-| `zed/`         | Zed keys, the same as in Neovim with LazyVim                                         |
+| `zed/`         | Zed keys, the same as in Neovim with LazyVim, and a list of all files                  |
 | `basalt/`      | basalt, a TUI for Obsidian notes, set to edit them in Neovim                         |
 | `aerospace/`   | Older setup: AeroSpace config, plus `main-stack.sh` for a main window + stack layout |
 | `sketchybar/`  | Older setup: SketchyBar with 16 layouts and 22 colour themes                         |
@@ -34,7 +34,7 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 
    ```bash
    brew install --cask omniwm
-   brew install FelixKratz/formulae/borders erikjuhani/tap/basalt jq fastfetch btop
+   brew install FelixKratz/formulae/borders erikjuhani/tap/basalt jq fastfetch btop fzf fd
    brew install --cask font-sketchybar-app-font font-blex-mono-nerd-font
    ```
 
@@ -47,6 +47,7 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
    ln -s ~/.config/.dotfiles/nvim ~/.config/nvim
    ln -s ~/.config/.dotfiles/basalt ~/.config/basalt
    ln -s ~/.config/.dotfiles/zed/keymap.json ~/.config/zed/keymap.json
+   ln -s ~/.config/.dotfiles/zed/tasks.json ~/.config/zed/tasks.json
    ln -s ~/.config/.dotfiles/fastfetch ~/.config/fastfetch
    ln -s ~/.config/.dotfiles/omniwm/init.luau ~/.config/omniwm/init.luau
    ln -s ~/.config/.dotfiles/omniwm/settings.luau ~/.config/omniwm/settings.luau
