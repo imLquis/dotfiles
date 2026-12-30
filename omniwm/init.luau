@@ -8,6 +8,7 @@ type Size = { width: number, height: number }
 type Popup = { key: string, tileKey: string?, bundleId: string, slot: number, size: Size? }
 local placed: { [string]: boolean } = {} -- windows already centred as a pop-up
 local sizes: { [string]: Size } = {} -- pop-up size from before tiling
+local zen: { [string]: { x: number, y: number, width: number, height: number } } = {} -- see Zen mode below
 
 local function popup(app: Popup)
     local bundleId, slot = app.bundleId, app.slot
@@ -58,8 +59,9 @@ local function popup(app: Popup)
     end
     local function tile(windows, away)
         for _, window in windows do
-            if placed[window.id] and window.frame then -- until placed, it may still have a tile's size
-                sizes[window.id] = { width = window.frame.width, height = window.frame.height }
+            local frame = zen[window.id] or window.frame
+            if placed[window.id] and frame then -- until placed, it may still have a tile's size
+                sizes[window.id] = { width = frame.width, height = frame.height }
             end
         end
         if away then toggle() end -- showing it first moves it to this workspace
@@ -126,6 +128,78 @@ end
 
 popup({ key = "O", tileKey = "Shift+O", bundleId = "md.obsidian", slot = 1, size = { width = 1100, height = 850 } })
 popup({ key = "M", bundleId = "com.apple.Music", slot = 2 }) -- own size, so the Mini Player stays square
+
+-- Zen mode: Hyper+Return fills the screen with the focused window, tiled or floating, and
+-- again puts everything back. The outer gaps stay, so the bar does too. OmniWM's own
+-- toggleFullscreen isn't enough: it skips floating windows, and pop-ups stay above it.
+local zenHid: { [string]: { number } } = {} -- pop-up slots hidden for a tiled window
+
+local function toggleZen(ctx)
+    local focused
+    for _, window in ctx.windows or {} do
+        if window.id == ctx.windowId then focused = window end
+    end
+    if not focused then return end
+    local id = focused.id
+
+    if focused.floating then
+        if zen[id] then
+            omniwm.dispatch("window", "set-floating-frame", id, zen[id])
+            zen[id] = nil
+            return
+        end
+        for _, monitor in ctx.monitors or {} do
+            local area = monitor.workingFrame
+            if monitor.id == focused.monitor and area and focused.frame then
+                local frame = focused.frame
+                zen[id] = { x = frame.x, y = frame.y, width = frame.width, height = frame.height }
+                omniwm.dispatch("window", "set-floating-frame", id, {
+                    x = area.x, y = area.y, width = area.width, height = area.height,
+                })
+            end
+        end
+        return
+    end
+
+    local slots, toggles = {}, 1
+    if focused.fullscreen == "omniwm" then
+        -- Only bring back pop-ups that are still hidden
+        for _, slot in zenHid[id] or {} do
+            for _, window in ctx.windows or {} do
+                if window.scratchpadSlot == slot and window.hiddenReason then
+                    table.insert(slots, slot)
+                    break
+                end
+            end
+        end
+        zenHid[id] = nil
+    else
+        for _, window in ctx.windows or {} do
+            local slot = window.scratchpadSlot
+            if slot and window.visible and window.monitor == focused.monitor and not table.find(slots, slot) then
+                table.insert(slots, slot)
+            end
+        end
+        zenHid[id] = slots
+        toggles = 2 -- a pop-up without focus: the first toggle focuses it, the second hides it
+    end
+    omniwm.dispatch(omniwm.cmd.toggleFullscreen())
+    for _, slot in slots do
+        for _ = 1, toggles do omniwm.dispatch(omniwm.cmd.scratchpad("toggle", slot)) end
+    end
+    -- A pop-up takes the focus once it shows, so take it back after that (timers can't be this short)
+    if #slots > 0 then
+        omniwm.launch({ "/bin/sleep", "0.3" }, function() omniwm.dispatch("window", "focus", id) end)
+    end
+end
+
+local zenReads = { "windows", "details", "frames", "monitors" }
+omniwm.keymap.set("Control+Option+Command+Return", toggleZen, { reads = zenReads, label = "Zen mode" })
+
+-- A floating window that gets tiled is no longer in zen mode
+omniwm.on("window.update_state", function(event)
+    if not event.floating then zen[event.id] = nil end
+end)
 
 -- Start the grain and transparency overlays, with their last values (see overlay.sh).
 -- On a timer because nothing can be launched while the config is still loading.
