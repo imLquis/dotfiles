@@ -79,17 +79,17 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 `wallpaper/` notices a new wallpaper (or light/dark mode), works out the colours and hands each
 app its file. Open windows change along.
 
-| App           | What it gets                                | To set up once                                                   |
-| ------------- | ------------------------------------------- | ---------------------------------------------------------------- |
-| islet         | `~/.config/islet/colors.json`               |                                                                  |
-| JankyBorders  | the border's colour                         |                                                                  |
-| Neovim        | OneDark in the wallpaper's colours          |                                                                  |
-| fastfetch     | the wallpaper as pixel art                  |                                                                  |
-| Rex           | the theme `rex-wallpaper`                   | turn on Remote Control in its settings                           |
-| Zed           | the theme `Wallpaper`                       | `"theme": "Wallpaper"` in its settings                           |
-| btop          | the theme `wallpaper`                       | `color_theme = "wallpaper"` and `truecolor = true` in `btop.conf` |
-| Obsidian      | the CSS snippet `wallpaper-colors`          | turn the snippet on; made for the AnuPpuccin theme               |
-| Zen           | `chrome/zen-wallpaper.css` in the profile   | use its `--canvas-*` colours in `userChrome.css`                 |
+| App          | What it gets                              | To set up once                                                    |
+| ------------ | ----------------------------------------- | ----------------------------------------------------------------- |
+| islet        | `~/.config/islet/colors.json`             |                                                                   |
+| JankyBorders | the border's colour                       |                                                                   |
+| Neovim       | OneDark in the wallpaper's colours        |                                                                   |
+| fastfetch    | the wallpaper as pixel art                |                                                                   |
+| Rex          | the theme `rex-wallpaper`                 | turn on Remote Control in its settings                            |
+| Zed          | the theme `Wallpaper`                     | `"theme": "Wallpaper"` in its settings                            |
+| btop         | the theme `wallpaper`                     | `color_theme = "wallpaper"` and `truecolor = true` in `btop.conf` |
+| Obsidian     | the CSS snippet `wallpaper-colors`        | turn the snippet on; made for the AnuPpuccin theme                |
+| Zen          | `chrome/zen-wallpaper.css` in the profile | use its `--canvas-*` colours in `userChrome.css`                  |
 
 ```bash
 wallpaper/wallpaper.sh sync   # make the colours anew
@@ -142,6 +142,7 @@ on a German keyboard `;` is `Ö`.
 | `Hyper-/`             | Tiles layout, horizontal / vertical      |
 | `Hyper-,`             | Accordion layout, horizontal / vertical  |
 | `Hyper-F`             | Float / tile the window                  |
+| `Hyper-Return`        | Zen mode: only this window, and back     |
 | `Hyper--` / `Hyper-=` | Shrink / grow the window                 |
 
 ### Rex
