@@ -201,6 +201,20 @@ omniwm.on("window.update_state", function(event)
     if not event.floating then zen[event.id] = nil end
 end)
 
+-- Hyper+Minus / Hyper+Equal shrink and grow the focused window in either layout. OmniWM's
+-- resizeFocused only works in Dwindle; Niri sets the width of the window's column.
+local function resize(dwindle: "grow" | "shrink", niri: string)
+    return function(ctx)
+        if ctx.layout == "niri" then
+            omniwm.dispatch(omniwm.cmd.setContainerPrimarySpan(niri))
+        else
+            omniwm.dispatch(omniwm.cmd.resizeFocused(dwindle))
+        end
+    end
+end
+omniwm.keymap.set("Control+Option+Command+Minus", resize("shrink", "-10%"), { label = "Shrink window" })
+omniwm.keymap.set("Control+Option+Command+Equal", resize("grow", "+10%"), { label = "Grow window" })
+
 -- Start the grain and transparency overlays, with their last values (see overlay.sh).
 -- On a timer because nothing can be launched while the config is still loading.
 -- This also runs when the config reloads; overlays already running are left alone.

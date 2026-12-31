@@ -23,8 +23,7 @@ local hotkeys = {
     { id = "move.right", binding = HYPER .. "Shift+L" },
 
     -- Size and layout
-    { id = "resizeFocusedWindow.shrink", binding = HYPER .. "Minus" },
-    { id = "resizeFocusedWindow.grow", binding = HYPER .. "Equal" },
+    -- Shrink and grow (Minus, Equal) are in init.luau, as each layout has its own command
     { id = "cycleSizeForward", binding = HYPER .. "Shift+M" }, -- next split ratio (Hyper+M is Music, init.luau)
     { id = "toggleSplit", binding = HYPER .. "Slash" }, -- side by side <-> stacked
     { id = "toggleFocusedWindowFloating", binding = HYPER .. "F" },
@@ -68,15 +67,16 @@ return {
         size = 16,
         outer = {
             top = 42, -- islet
-            bottom = 18, -- islet
-            left = 18, -- islet
-            right = 18, -- islet
+            bottom = 20, -- islet
+            left = 20, -- islet
+            right = 20, -- islet
         },
         fullscreenUsesOuterGaps = true,
     },
-    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000001", monitorDisplayUUID = "00000000-0000-4000-8000-000000000001", monitorName = "Monitor 1", outerGapTop = 18, outerGapBottom = 18, outerGapLeft = 50, outerGapRight = 18 } }, -- islet
+    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000003", monitorDisplayUUID = "00000000-0000-4000-8000-000000000003", monitorName = "Monitor 3", outerGapTop = 48, outerGapBottom = 20, outerGapLeft = 20, outerGapRight = 20 } }, -- islet
     focus = {
         followsWindowToMonitor = true, -- follow a window moved to another workspace
+        moveMouseToFocusedWindow = true,
     },
     hotkeys = hotkeys,
     workspaces = {
@@ -172,10 +172,10 @@ return {
     windowSwitcher = {
         enabled = true,
         optionTab = "disabled",
-        commandTab = "allWorkspaces",
+        commandTab = "activeWorkspace",
         showFooter = true,
-        order = "lastUsed",
-        scope = "allWorkspaces",
+        order = "omniLayout",
+        scope = "activeWorkspace",
     },
     appearance = {
         tabRailAppIcons = true,
@@ -187,10 +187,11 @@ return {
     },
     gestures = {
         workspaceSwipeEnabled = false,
-        overviewGestureEnabled = false,
-        workspaceSwipeSensitivity = 0.5,
+        overviewGestureEnabled = true,
+        workspaceSwipeSensitivity = 1.4,
         workspaceSwipeAxis = "horizontal",
         scrollEnabled = true,
+        trackpadScrollStyle = "momentum",
     },
     quakeTerminal = {
         provider = "foot",
@@ -232,5 +233,8 @@ return {
     },
     island = {
         enabled = false,
+    },
+    scratchpads = {
+        autoHide = true,
     },
 }
