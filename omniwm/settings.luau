@@ -73,9 +73,10 @@ return {
         },
         fullscreenUsesOuterGaps = true,
     },
-    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000003", monitorDisplayUUID = "00000000-0000-4000-8000-000000000003", monitorName = "Monitor 3", outerGapTop = 48, outerGapBottom = 20, outerGapLeft = 20, outerGapRight = 20 }, { id = "00000000-0000-4000-8000-000000000001", monitorDisplayUUID = "00000000-0000-4000-8000-000000000001", monitorName = "Monitor 1", outerGapTop = 20, outerGapBottom = 20, outerGapLeft = 50, outerGapRight = 20 } }, -- islet
+    monitorGapOverrides = { { id = "00000000-0000-4000-8000-000000000003", monitorDisplayUUID = "00000000-0000-4000-8000-000000000003", monitorName = "Monitor 3", outerGapTop = 48, outerGapBottom = 20, outerGapLeft = 20, outerGapRight = 20 } }, -- islet
     focus = {
         followsWindowToMonitor = true, -- follow a window moved to another workspace
+        moveMouseToFocusedWindow = true,
     },
     hotkeys = hotkeys,
     workspaces = {
