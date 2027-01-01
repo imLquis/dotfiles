@@ -82,20 +82,24 @@ Another piece of software I really enjoy using is `Elegante` to change my wallpa
 ## Colours
 
 `wallpaper/` notices a new wallpaper (or light/dark mode), works out the colours and hands each
-app its file. Open windows change along.
+app its file. Open windows change along. Every app is on paper, easier on the eyes than grey:
+tan parchment with brown ink in light mode, umber with cream ink in dark mode. The wallpaper
+shows in the accent, the colours and how warm the paper leans.
 
 | App          | What it gets                              | To set up once                                                    |
 | ------------ | ----------------------------------------- | ----------------------------------------------------------------- |
 | islet        | `~/.config/islet/colors.json`             |                                                                   |
 | JankyBorders | the border's colour                       |                                                                   |
-| Neovim       | OneDark in the wallpaper's colours        |                                                                   |
+| Neovim       | OneDark on paper, light or dark           |                                                                   |
 | fastfetch    | the wallpaper as pixel art                |                                                                   |
 | Rex          | `rex-wallpaper` and `rex-wallpaper-light` | turn on Remote Control; Color Scheme on Auto to follow light/dark |
-| Zed          | the theme `Wallpaper`                     | `"theme": "Wallpaper"` in its settings                            |
+| Zed          | the themes `Wallpaper` and `Wallpaper Light` | `"theme": {"mode": "system", "dark": "Wallpaper", "light": "Wallpaper Light"}` |
 | btop         | the theme `wallpaper`                     | `color_theme = "wallpaper"` and `truecolor = true` in `btop.conf` |
-| Obsidian     | the CSS snippet `wallpaper-colors`        | turn the snippet on; made for the AnuPpuccin theme                |
-| Zen          | `chrome/zen-wallpaper.css` in the profile | use its `--canvas-*` colours in `userChrome.css`                  |
+| Obsidian     | the CSS snippet `wallpaper-colors`        | turn the snippet on; made for the AnuPpuccin theme (any flavour)  |
+| Zen          | `chrome/zen-wallpaper.css` in the profile | use its `--canvas-*` colours in `userChrome.css`; follows light/dark |
 | Vesktop      | the theme `Wallpaper`                     | turn it on in Settings > Vencord > Themes; follows light/dark     |
+| Dark Reader  | parchment web pages in Zen, light or dark | the Sine mod `wallpaper-sync` (with `darkreader-sync.sys.mjs`)    |
+| Zen's pages  | parchment `about:` pages (`zen-pages.css`) | the same Sine mod                                                 |
 
 ```bash
 wallpaper/wallpaper.sh sync   # make the colours anew

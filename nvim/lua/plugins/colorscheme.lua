@@ -1,6 +1,6 @@
 -- ~/.config/nvim/lua/plugins/colorscheme.lua
--- OneDark is the default, in the colours of the wallpaper: wallpaper/sync.sh writes them, and
--- open Neovims change along. Without that file it is plain OneDark. `:colorscheme catppuccin-macchiato` switches to the muted
+-- OneDark is the default, on the wallpaper's paper (dark or light, with macOS):
+-- wallpaper/sync.sh writes it, and open Neovims change along. Without that file it is plain OneDark. `:colorscheme catppuccin-macchiato` switches to the muted
 -- theme: catppuccin.nvim with its palette swapped for lua/config/muted_palette.lua
 -- (or config.canvas_palette for the stronger Canvas colours). Plain `catppuccin` is
 -- the stock theme that Neovim itself ships.
@@ -63,11 +63,21 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   end,
 })
 
--- The wallpaper's colours in OneDark's slots
+-- The wallpaper's paper in OneDark's slots: `dark` for background=dark and `light` for
+-- background=light (this onedark then takes the style's light version, light_deep), and
+-- `mode`, the appearance macOS shows now, which 'background' follows.
 local wallpaper = vim.fn.expand("~/.cache/wallpaper/nvim.lua")
-local function wallpaper_colors()
-  local ok, colors = pcall(dofile, wallpaper)
-  return ok and type(colors) == "table" and colors or {}
+local function wallpaper_theme()
+  local ok, w = pcall(dofile, wallpaper)
+  if not ok or type(w) ~= "table" or not w.dark then return {}, nil end
+  return { deep = w.dark, light_deep = w.light }, w.mode
+end
+
+local function use_wallpaper(opts)
+  local theme, mode = wallpaper_theme()
+  opts.theme_colors = theme
+  if mode and vim.o.background ~= mode then vim.o.background = mode end
+  return opts
 end
 
 -- Take new ones over while Neovim runs. Watches the folder, as the file gets replaced.
@@ -77,7 +87,7 @@ local function follow_wallpaper()
   watcher:start(vim.fs.dirname(wallpaper), {}, function(_, name)
     if name ~= vim.fs.basename(wallpaper) then return end
     vim.schedule(function()
-      require("onedark").setup({ colors = wallpaper_colors() })
+      require("onedark").setup(use_wallpaper({}))
       if vim.g.colors_name == "onedark" then vim.cmd.colorscheme("onedark") end
     end)
   end)
@@ -138,7 +148,7 @@ return {
     },
     -- Set up before loading, so the options above apply from the first draw
     config = function(_, opts)
-      opts.colors = wallpaper_colors()
+      use_wallpaper(opts)
       opts.highlights = { CursorLineNr = { fg = "$bg_blue" }, FloatTitle = { fg = "$bg_blue" } } -- the accent
       require("onedark").setup(opts)
       vim.cmd.colorscheme("onedark")

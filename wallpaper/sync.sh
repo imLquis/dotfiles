@@ -99,6 +99,19 @@ zen() {
   done
 }
 
+# darkreader: parchment for Zen, into every profile with the local Sine mod "wallpaper-sync":
+# the colours for Dark Reader (web pages) and a stylesheet for Zen's own about: pages. Its
+# darkreader-sync.sys.mjs writes the first into Dark Reader and loads the second.
+darkreader() {
+  local chrome
+  for chrome in "$HOME/Library/Application Support/zen/Profiles/"*/chrome; do
+    [ -d "$chrome/sine-mods/wallpaper-sync" ] || continue
+    put darkreader.json "$chrome/zen-darkreader.json"
+    put zen-pages.css "$chrome/zen-pages.css"
+  done
+  return 0
+}
+
 # vesktop: as the theme "Wallpaper" (wallpaper.theme.css). Vesktop reloads a theme when its
 # file changes; turning it on (Settings > Vencord > Themes) is up to you.
 vesktop() {
@@ -169,7 +182,7 @@ sync_now() {
     && python3 -B "$HERE/themes.py" "$tmp/w.bmp" "$OUT" "$(appearance)"
   ok=$?
   if [ $ok -eq 0 ]; then
-    islet; zed; btop; zen; obsidian; vesktop
+    islet; zed; btop; zen; darkreader; obsidian; vesktop
     rex &                    # in the background, so a slow or closed Rex never holds this up
     fastfetch "$img" "$tmp"
   fi
