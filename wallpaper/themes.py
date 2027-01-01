@@ -5,9 +5,9 @@
 
 The colours come from palette.py; here they only get each app's format. To add an app, write
 a function for it, add its file to FILES, and put that file in its place in sync.sh.
-Every app is on paper: palette.py's c['paper'] (and Rex's and the bar's colours) take the hue
-of parchment() below, the paper of Zen's pages, so all of them are one paper. c['dark'] and
-c['light'] are only the wallpaper's tinted greys that parchment() starts from.
+Every app gets palette.py's c['dark'] (grey after OneDark, lightly tinted with the wallpaper)
+and c['light'] (paper in a muted tone of the wallpaper, c['tone']); Rex and the bar get the same
+greys and paper. Zen's web and about: pages get them too, from page_colours() below.
 Neovim and Zed share one palette in OneDark's slots, so code looks the same in both.
 """
 import json, os, sys
@@ -58,74 +58,66 @@ def btop(c):
     return '\n'.join(out)
 
 def obsidian(c):
-    """A CSS snippet for the AnuPpuccin theme: the paper's colours as the --ctp-custom-* that
-    Style Settings normally sets, for both appearances, with a selector that wins over Style
+    """A CSS snippet for the AnuPpuccin theme: the colours as the --ctp-custom-* that Style
+    Settings normally sets, for both appearances, with a selector that wins over Style
     Settings' own (body.theme-*.css-settings-manager). They win over any flavour picked. On
-    top: paper-coloured card shadows and a highlighter that shows on tan paper."""
+    top, in light mode: card shadows in the ink's colour and a highlighter that shows on paper."""
     rgbv = lambda x: ', '.join(str(round(max(0.0, min(1.0, v)) * 255)) for v in x)
     css = ['/* ' + NOTE,
            '   Desktop only: the phone (body.is-mobile) keeps its Style Settings colours.',
            '   Turn it off in Settings > Appearance > CSS snippets to get your own colours back. */']
     for mode in ('dark', 'light'):
-        p = c['paper'][mode]
         css.append('html body.theme-%s.css-settings-manager:not(.is-mobile), html body.theme-%s:not(.is-mobile) {' % (mode, mode))
-        css += ['  --ctp-custom-%s: %s;' % (k, rgbv(v)) for k, v in p.items()]
-        css += ['  --ctp-accent: var(--ctp-lavender);',
-                # a shadow in the ink's colour: brown on tan paper, near black under umber
-                '  --paper-shadow: %s;' % rgbv(p['text'] if mode == 'light' else p['crust']),
-                '  --paper-shadow-alpha: %s;' % ('0.09' if mode == 'light' else '0.45'),
-                # a highlighter: pale ochre, as the paper's yellow is a dark ink in light mode
-                '  --text-highlight-bg: rgba(%s, %s);' % ((rgbv(hls_rgb(0.12, 0.58, 0.80)), '0.40') if mode == 'light'
-                                                        else (rgbv(hls_rgb(0.12, 0.55, 0.55)), '0.28')),
-                '}']
-    css += ['/* Paper: the cards of the card layout lie on the desk (crust) like sheets, with a soft',
+        css += ['  --ctp-custom-%s: %s;' % (k, rgbv(v)) for k, v in c[mode].items()]
+        css += ['  --ctp-accent: var(--ctp-lavender);', '}']
+    ink = c['light']['text']
+    css += ['/* Paper, in light mode: a highlighter in pale ochre (the paper\'s yellow is a dark ink),',
+            '   and the cards of the card layout lie on the desk (crust) like sheets, with a soft',
             '   shadow in the ink\'s colour instead of a grey one. */',
-            'body.anp-card-layout.anp-card-shadows:not(.is-mobile) .workspace-split .workspace-leaf-content,',
-            'body.anp-card-layout.anp-card-shadows.anp-card-layout-actions:not(.is-mobile) .side-dock-actions,',
-            'body.anp-card-layout.anp-card-shadows.anp-card-layout-filebrowser:not(.is-mobile) .workspace-split .workspace-leaf-content[data-type=file-explorer] {',
-            '  box-shadow: 0 1px 2px rgba(var(--paper-shadow), var(--paper-shadow-alpha)),',
-            '              0 4px 12px rgba(var(--paper-shadow), calc(var(--paper-shadow-alpha) * 0.6)) !important;',
+            'html body.theme-light:not(.is-mobile) {',
+            '  --text-highlight-bg: rgba(%s, 0.40);' % rgbv(hls_rgb(0.12, 0.58, 0.80)),
+            '}',
+            'body.theme-light.anp-card-layout.anp-card-shadows:not(.is-mobile) .workspace-split .workspace-leaf-content,',
+            'body.theme-light.anp-card-layout.anp-card-shadows.anp-card-layout-actions:not(.is-mobile) .side-dock-actions,',
+            'body.theme-light.anp-card-layout.anp-card-shadows.anp-card-layout-filebrowser:not(.is-mobile) .workspace-split .workspace-leaf-content[data-type=file-explorer] {',
+            '  box-shadow: 0 1px 2px rgba(%s, 0.09), 0 4px 12px rgba(%s, 0.055) !important;' % (rgbv(ink), rgbv(ink)),
             '}']
     return '\n'.join(css)
 
 def zen(c):
-    """The --canvas-* colours that the Zen userChrome.css uses, on paper: umber, or tan paper
-    while Zen is light. Loaded live into every Zen window by the local Sine mod "wallpaper-sync"."""
+    """The --canvas-* colours that the Zen userChrome.css uses: grey, or paper while Zen is
+    light. Loaded live into every Zen window by the local Sine mod "wallpaper-sync"."""
     def block(p, pad):
         veil = ', '.join(str(round(x * 255)) for x in p['base'])
         return [pad + '--canvas-%s: %s;' % (k, hx(v)) for k, v in p.items()] + [pad + '--canvas-veil: rgba(%s, 0.86);' % veil]
-    css = ['/* ' + NOTE + ' */', ':root {'] + block(c['paper']['dark'], '  ') + ['}',
-           '@media (prefers-color-scheme: light) {', '  :root {'] + block(c['paper']['light'], '    ') + ['  }']
+    css = ['/* ' + NOTE + ' */', ':root {'] + block(c['dark'], '  ') + ['}',
+           '@media (prefers-color-scheme: light) {', '  :root {'] + block(c['light'], '    ') + ['  }']
     return '\n'.join(css + ['}'])
 
-# -- parchment: Zen's web pages (Dark Reader) and its own pages ----------------
+# -- Zen's web pages (Dark Reader) and its own pages ---------------------------
 
-def parchment(c):
-    """Parchment for both appearances: a paper whose hue leans a little toward the wallpaper's
-    tint but stays between reddish tan and gold, with ink on it. Each is (hue, lightness,
-    saturation) in HLS, so the look stays parchment on any wallpaper."""
-    th, _, sat = colorsys.rgb_to_hls(*c['light']['base'])
-    strength = max(0.0, min(1.0, (sat - 0.04) / 0.28))        # 0 on a grey wallpaper, 1 on a colourful one
-    paper = 0.105                                            # parchment's hue
-    lean = (((th - paper + 0.5) % 1.0) - 0.5) * 0.35 * strength
-    h = paper + max(-0.025, min(0.02, lean))
-    a = h - 0.03                                             # the accent: rust on light paper, amber on dark
-    light = dict(bg=(h, 0.84, 0.45), box=(h, 0.88, 0.45), alt=(h, 0.80, 0.40), hover=(h, 0.76, 0.38),
-                 press=(h, 0.71, 0.34), border=(h, 0.66, 0.28), text=(h, 0.17, 0.35), dim=(h, 0.34, 0.22),
-                 accent=(a, 0.31, 0.55), accent_hover=(a, 0.26, 0.55), on_accent=(h, 0.92, 0.45))
-    dark = dict(bg=(h, 0.13, 0.24), box=(h, 0.17, 0.22), alt=(h, 0.10, 0.24), hover=(h, 0.21, 0.20),
-                press=(h, 0.25, 0.18), border=(h, 0.31, 0.16), text=(h, 0.80, 0.38), dim=(h, 0.62, 0.20),
-                accent=(a, 0.62, 0.55), accent_hover=(a, 0.70, 0.55), on_accent=(h, 0.12, 0.24))
-    rgb = lambda p: {k: hls_rgb(*v) for k, v in p.items()}
-    return dict(light=rgb(light), dark=rgb(dark))
+def page_colours(c):
+    """The colours of Zen's pages, as the apps': in light mode the paper in the shades a web page
+    needs, with ink on it; in dark mode the greys. Links and buttons in the accent."""
+    h, k = c['tone']
+    g = lambda l, s: hls_rgb(h, l, s * k)
+    shade = lambda x, dl: hls_rgb(*(lambda hh, ll, ss: (hh, ll + dl, ss))(*colorsys.rgb_to_hls(*x)))
+    L, D = c['light'], c['dark']
+    light = dict(bg=g(0.84, 0.45), box=g(0.88, 0.45), alt=g(0.80, 0.40), hover=g(0.76, 0.38),
+                 press=g(0.71, 0.34), border=g(0.66, 0.28), text=L['text'], dim=L['subtext0'],
+                 accent=L['lavender'], accent_hover=shade(L['lavender'], -0.05), on_accent=g(0.92, 0.45))
+    dark = dict(bg=D['base'], box=D['surface0'], alt=D['mantle'], hover=D['surface1'], press=D['surface2'],
+                border=D['surface2'], text=D['text'], dim=D['subtext0'],
+                accent=D['lavender'], accent_hover=shade(D['lavender'], 0.06), on_accent=D['crust'])
+    return dict(light=light, dark=dark)
 
 def darkreader(c):
-    """Dark Reader's colours in Zen: parchment on every web page, light or dark, whatever the
+    """Dark Reader's colours in Zen: the apps' grey or paper on every web page, whatever the
     site's own colours, forced onto every site (its own dark-site list, your disabled sites and
     its per-site themes included). Dark Reader switches between the two with macOS. The local
     Sine mod "wallpaper-sync" (darkreader-sync.sys.mjs) writes these into Dark Reader and
     restarts it."""
-    p = parchment(c)
+    p = page_colours(c)
     return json.dumps({
         'note': NOTE,
         'force': True,      # every site: "/.*/" in enabledFor, per-site themes recoloured too
@@ -140,7 +132,7 @@ def darkreader(c):
                   'selectionColor': 'auto', 'scrollbarColor': 'auto'},
     }, indent=2)
 
-# Zen's own pages use Firefox's design tokens; these are set to the parchment's --pp-* colours.
+# Zen's own pages use Firefox's design tokens; these are set to the page colours, --pp-*.
 ZEN_PAGE_TOKENS = {
     'background-color-canvas': 'bg', 'background-color-box': 'box', 'background-color-box-info': 'alt',
     'background-color-list-item-hover': 'hover', 'table-row-background-color': 'box',
@@ -159,11 +151,11 @@ ZEN_PAGE_TOKENS = {
 }
 
 def zen_pages(c):
-    """Parchment on Zen's own pages (settings, add-ons, new tab, reader view, error pages, the
+    """The page colours on Zen's own pages (settings, add-ons, new tab, reader view, error pages, the
     rest of about:), matching the web pages. Only about: pages, and never about:blank or
     about:srcdoc, which are also the empty frames inside web pages. Loaded as a user stylesheet,
     and reloaded when it changes, by the local Sine mod "wallpaper-sync" (darkreader-sync.sys.mjs)."""
-    p = parchment(c)
+    p = page_colours(c)
     block = lambda mode, pad: [pad + '--pp-%s: %s;' % (k.replace('_', '-'), hx(v)) for k, v in p[mode].items()]
     css = ['/* ' + NOTE + ' */', '@-moz-document regexp("about:(?!blank|srcdoc).*") {', '  :root {']
     css += block('light', '    ') + ['  }', '  @media (prefers-color-scheme: dark) {', '    :root {']
@@ -172,7 +164,7 @@ def zen_pages(c):
     css += ['  }',
             '  html, body { background-color: var(--pp-bg) !important; color: var(--pp-text) !important; }',
             '  ::selection { background-color: var(--pp-accent) !important; color: var(--pp-on-accent) !important; }',
-            '  /* reader view: parchment whichever reader theme is picked */',
+            '  /* reader view: the page colours whichever reader theme is picked */',
             '  body.light, body.dark, body.sepia, body.gray, body.contrast, body.custom, body.hcm {',
             '    --main-background: var(--pp-bg) !important; --main-foreground: var(--pp-text) !important;',
             '    --link-foreground: var(--pp-accent) !important; --visited-link-foreground: var(--pp-accent-hover) !important;',
@@ -186,14 +178,14 @@ def vesktop(c):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vesktop.css'), encoding='utf-8') as f:
         template = f.read()
     block = lambda p, pad: [pad + '--wp-%s: %s;' % (k, hx(v)) for k, v in p.items()]
-    css = ['/* ' + NOTE + ' */', ':root {'] + block(c['paper']['dark'], '    ') + ['}',
-           '@media (prefers-color-scheme: light) {', '    :root {'] + block(c['paper']['light'], '        ') + ['    }', '}']
+    css = ['/* ' + NOTE + ' */', ':root {'] + block(c['dark'], '    ') + ['}',
+           '@media (prefers-color-scheme: light) {', '    :root {'] + block(c['light'], '        ') + ['    }', '}']
     return template.rstrip() + '\n' + '\n'.join(css)
 
 # -- code editors -------------------------------------------------------------
 
 def onedark(c, mode='dark'):
-    p, bg = c['paper'][mode], c['paper'][mode]['base']
+    p, bg = c[mode], c[mode]['base']
     one = dict(black=p['crust'], bg_d=p['mantle'], bg0=bg, bg1=p['surface0'], bg2=p['surface1'],
                bg3=p['surface2'], fg=p['subtext1'], grey=p['overlay1'], light_grey=p['overlay2'],
                red=p['red'], orange=p['peach'], yellow=p['yellow'], green=p['green'], cyan=p['teal'],
@@ -224,7 +216,7 @@ def zed(c):
 
 def zed_theme(c, mode):
     dark = mode == 'dark'
-    t, accent = c['terminal' if dark else 'terminal_light'], hx(c['paper'][mode]['lavender'])
+    t, accent = c['terminal' if dark else 'terminal_light'], hx(c[mode]['lavender'])
     one = onedark(c, mode)
     o = {k: hx(v) for k, v in one.items()}
     clear = '#00000000'
@@ -288,13 +280,9 @@ FILES = {'islet.json': islet, 'borders': borders, 'rex-wallpaper': rex,
          'vesktop.css': vesktop, 'darkreader.json': darkreader,
          'zen-pages.css': zen_pages}
 
-def paper_hue(c):
-    """The hue of parchment()'s paper, for palette.py to put every app on."""
-    return colorsys.rgb_to_hls(*parchment(c)['light']['bg'])[0]
-
 def main():
     image, out, mode = sys.argv[1:4]
-    c = colours(image, mode, paper_hue)
+    c = colours(image, mode)
     for name, write in FILES.items():
         with open(os.path.join(out, name + '.new'), 'w', encoding='utf-8') as f:
             f.write(write(c) + '\n')
