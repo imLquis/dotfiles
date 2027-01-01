@@ -90,11 +90,12 @@ app its file. Open windows change along.
 | JankyBorders | the border's colour                       |                                                                   |
 | Neovim       | OneDark in the wallpaper's colours        |                                                                   |
 | fastfetch    | the wallpaper as pixel art                |                                                                   |
-| Rex          | the theme `rex-wallpaper`                 | turn on Remote Control in its settings                            |
+| Rex          | `rex-wallpaper` and `rex-wallpaper-light` | turn on Remote Control; Color Scheme on Auto to follow light/dark |
 | Zed          | the theme `Wallpaper`                     | `"theme": "Wallpaper"` in its settings                            |
 | btop         | the theme `wallpaper`                     | `color_theme = "wallpaper"` and `truecolor = true` in `btop.conf` |
 | Obsidian     | the CSS snippet `wallpaper-colors`        | turn the snippet on; made for the AnuPpuccin theme                |
 | Zen          | `chrome/zen-wallpaper.css` in the profile | use its `--canvas-*` colours in `userChrome.css`                  |
+| Vesktop      | the theme `Wallpaper`                     | turn it on in Settings > Vencord > Themes; follows light/dark     |
 
 ```bash
 wallpaper/wallpaper.sh sync   # make the colours anew

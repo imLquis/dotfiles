@@ -99,19 +99,31 @@ zen() {
   done
 }
 
-# rex: import the scheme into every open Rex app and switch to it. Rex only takes actions from
-# outside with Remote Control on (Rex Settings > General); without it this does nothing.
-# The theme is named after the file, "rex-wallpaper".
+# vesktop: as the theme "Wallpaper" (wallpaper.theme.css). Vesktop reloads a theme when its
+# file changes; turning it on (Settings > Vencord > Themes) is up to you.
+vesktop() {
+  local dir="$HOME/Library/Application Support/vesktop/themes"
+  [ -d "$dir" ] && put vesktop.css "$dir/wallpaper.theme.css"
+}
+
+# rex: import both schemes into every open Rex app, "rex-wallpaper" as its dark theme and
+# "rex-wallpaper-light" as its light one (each named after its file), and let Rex switch between
+# them with macOS. Only the slots are set: client.theme.change would pin Rex to one appearance.
+# Rex only takes actions from outside with Remote Control on (Rex Settings > General); without it
+# this does nothing.
 rex() {
-  local rex app
+  local rex app mode file
   rex="$(type -P rex)"
   [ -x "$rex" ] || rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
   [ -x "$rex" ] || return 0
   "$rex" --autostart=false --timeout 5s client ls --json 2>/dev/null \
     | jq -r '.clients[] | select(.info.kind == "app") | .client_id' \
     | while IFS= read -r app; do
-        "$rex" --autostart=false --timeout 5s -C "$app" do client.theme.import path="$OUT/rex-wallpaper" >/dev/null 2>&1 \
-          && "$rex" --autostart=false --timeout 5s -C "$app" do client.theme.change name=rex-wallpaper >/dev/null 2>&1
+        for mode in dark light; do
+          file=rex-wallpaper; [ $mode = light ] && file=rex-wallpaper-light
+          "$rex" --autostart=false --timeout 5s -C "$app" do client.theme.import path="$OUT/$file" >/dev/null 2>&1 \
+            && "$rex" --autostart=false --timeout 5s -C "$app" do client.setting.themes.$mode.palette value=$file >/dev/null 2>&1
+        done
       done
 }
 
@@ -157,7 +169,7 @@ sync_now() {
     && python3 -B "$HERE/themes.py" "$tmp/w.bmp" "$OUT" "$(appearance)"
   ok=$?
   if [ $ok -eq 0 ]; then
-    islet; zed; btop; zen; obsidian
+    islet; zed; btop; zen; obsidian; vesktop
     rex &                    # in the background, so a slow or closed Rex never holds this up
     fastfetch "$img" "$tmp"
   fi

@@ -8,8 +8,8 @@ How the colours are chosen
   * Readability: a bar can lie on any edge of the screen, so the strip of wallpaper that
     is hardest to read on is measured. Text gets just enough lightness to keep contrast
     there, with a chip on top as the worst case: primary text 6:1, secondary 4.5:1.
-  * Appearance: in light mode the bar is light with dark text. The terminal, Neovim, Zed,
-    btop and Zen stay dark either way.
+  * Appearance: in light mode the bar is light with dark text. Rex gets a dark and a light
+    scheme and switches itself; Neovim, Zed, btop and Zen stay dark either way.
 Pure standard library, so no pip installs: sync.sh makes the BMP with sips.
 """
 import colorsys, math, struct
@@ -293,6 +293,28 @@ def terminal_colours(th, ts, bs, ah, as_, nudge):
         pigment=pigment,
         shades=lambda k: [hls_rgb(nudge(hues[k]), l, rs + 0.08) for l in (0.42, 0.56, 0.70)])
 
+def terminal_light_colours(th, ts, bs, ah, as_, nudge):
+    """The terminal scheme for light mode: tinted paper with dark ink. Same tint and accent as
+    the dark one; colours are darkened just far enough to read on the paper, and a little
+    richer, because dark muted colours look grey on a light ground."""
+    ps = min(0.06 + bs * 1.6, 0.50)             # paper: clearly tinted, even on a grey wall
+    bg = hls_rgb(th, 0.88, ps)
+    rs = 0.30 + 0.10 * ts
+    hues = dict(HUES, green=0.24, cyan=0.47)
+    def pigment(k, l0, s=rs):
+        h = nudge(hues[k])
+        return hls_rgb(h, lightness_needed(h, s, l0, 0.15, 4.5, [bg])[0], s)
+    fs = bs * 0.6
+    fg = hls_rgb(th, lightness_needed(th, fs, 0.28, 0.08, 9.0, [bg])[0], fs)
+    bright = hls_rgb(ah, 0.12, as_ * 0.5)
+    acs = as_ * 0.8
+    names = ('red', 'green', 'yellow', 'blue', 'magenta', 'cyan')
+    return dict(
+        ansi=[hls_rgb(th, 0.30, bs * 0.7)] + [pigment(k, 0.45) for k in names] + [hls_rgb(th, 0.70, bs * 0.8)]
+           + [hls_rgb(th, 0.44, bs * 0.7)] + [pigment(k, 0.40, rs + 0.08) for k in names] + [hls_rgb(th, 0.80, bs * 0.8)],
+        bg=bg, fg=fg, bright=bright, select=hls_rgb(th, 0.79, ps),
+        accent=hls_rgb(ah, lightness_needed(ah, acs, 0.45, 0.20, 3.0, [bg])[0], acs))
+
 def colours(image, mode):
     """bar: for the current appearance; terminal: a dark scheme; dark and light: greys, named
     colours and the accent (lavender) in catppuccin's slots."""
@@ -310,4 +332,5 @@ def colours(image, mode):
         return h + 0.20 * (((th - h + 0.5) % 1.0) - 0.5) * ts
     base = (th, ts, bs, ah, as_, nudge)
     return dict(bar=bar_colours(rows, mode, *base), terminal=terminal_colours(*base),
+                terminal_light=terminal_light_colours(*base),
                 dark=ctp_palette('dark', *base), light=ctp_palette('light', *base))
