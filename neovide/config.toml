@@ -1,0 +1,6 @@
+# Neovide is the Hyper+N scratchpad pop-up (OmniWM slot 3). See nvim/lua/scratchpad.lua.
+# Started by `open -b`, it doesn't get the shell's PATH, so name nvim directly.
+neovim-bin = "/opt/homebrew/bin/nvim"
+
+# Cmd+N makes a new scratchpad (nvim/lua/scratchpad.lua), so a new window moves to Cmd+Shift+N
+system-new-window-hotkey = "cmd+shift+n"
