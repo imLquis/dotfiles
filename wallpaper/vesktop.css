@@ -1,0 +1,179 @@
+/**
+ * @name Wallpaper
+ * @description Vesktop in the wallpaper's colours, dressed like the Obsidian vault (AnuPpuccin, FiraCode, lavender accent). Follows macOS light/dark.
+ * @author wallpaper/themes.py
+ * @version 1.0.0
+*/
+
+/* Made from ~/.config/.dotfiles/wallpaper/vesktop.css: edit that, not Vesktop's copy.
+   themes.py adds the colours of the current wallpaper at the end (--wp-*, in catppuccin's
+   slots, as the Obsidian snippet gets them) and sync.sh puts the result in Vesktop's themes
+   folder as wallpaper.theme.css.
+   Under it is midnight (refact0r), which keeps up with Discord's layout: here only its options
+   and its colours are set. */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+body {
+    /* the fonts of the Obsidian vault */
+    --font: 'FiraCode Nerd Font', 'BlexMono Nerd Font Mono', 'JetBrainsMono Nerd Font';
+    --code-font: 'FiraCode Nerd Font', 'JetBrainsMono Nerd Font';
+    font-weight: 400;
+
+    /* panels like Obsidian's: apart, rounded, with a thin edge */
+    --gap: 10px;
+    --divider-thickness: 3px;
+    --border-thickness: 1px;
+
+    --animations: on;
+    --list-item-transition: 0.2s ease;
+    --dms-icon-svg-transition: 0.4s ease;
+    --border-hover-transition: 0.2s ease;
+
+    --top-bar-height: var(--gap);
+    --top-bar-button-position: titlebar;
+    --top-bar-title-position: off;
+    --subtle-top-bar-title: off;
+
+    --custom-window-controls: off;           /* macOS keeps its own traffic lights */
+    --window-control-size: 14px;
+
+    /* the DMs button: Obsidian's gem, in the accent */
+    --custom-dms-icon: custom;
+    --dms-icon-svg-url: url('https://api.iconify.design/simple-icons/obsidian.svg');
+    --dms-icon-svg-size: 70%;
+    --dms-icon-color-before: var(--icon-subtle);
+    --dms-icon-color-after: var(--accent-2);
+    --custom-dms-background: off;
+    --dms-background-image-url: url('');
+    --dms-background-image-size: cover;
+    --dms-background-color: var(--bg-2);
+
+    --background-image: off;
+    --background-image-url: url('');
+
+    --transparency-tweaks: off;
+    --remove-bg-layer: off;
+    --panel-blur: off;
+    --blur-amount: 12px;
+    --bg-floating: var(--bg-3);
+
+    --custom-chatbar: separated;
+    --chatbar-height: 52px;
+
+    --small-user-panel: on;
+}
+
+/* -- colours: midnight's slots, from the wallpaper's --wp-* -------------------------------- */
+
+:root {
+    --colors: on;
+
+    /* text, brightest to faintest, as AnuPpuccin's text / subtext / overlay */
+    --text-0: var(--wp-base);                /* on accent-coloured buttons */
+    --text-1: var(--wp-text);
+    --text-2: var(--wp-text);                /* headings, names */
+    --text-3: var(--wp-subtext1);            /* messages */
+    --text-4: var(--wp-overlay1);            /* channels, icon buttons */
+    --text-5: var(--wp-overlay0);            /* muted channels, timestamps */
+
+    /* the chat is the editor (base), the gaps between panels are the window frame (crust) */
+    --bg-1: var(--wp-surface1);
+    --bg-2: var(--wp-surface0);
+    --bg-3: var(--wp-crust);
+    --bg-4: var(--wp-base);
+    --hover: color-mix(in srgb, var(--wp-overlay2), transparent 88%);
+    --active: color-mix(in srgb, var(--wp-overlay2), transparent 80%);
+    --active-2: color-mix(in srgb, var(--wp-overlay2), transparent 70%);
+    --message-hover: color-mix(in srgb, var(--wp-mantle), transparent 40%);
+
+    /* the accent is lavender, as in the vault */
+    --accent-1: color-mix(in oklab, var(--wp-lavender), var(--wp-text) 25%);
+    --accent-2: var(--wp-lavender);
+    --accent-3: var(--wp-lavender);
+    --accent-4: color-mix(in oklab, var(--wp-lavender), var(--wp-base) 15%);
+    --accent-5: color-mix(in oklab, var(--wp-lavender), var(--wp-base) 28%);
+    --accent-new: var(--wp-red);
+    --mention: linear-gradient(to right, color-mix(in srgb, var(--accent-2), transparent 88%) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in srgb, var(--accent-2), transparent 93%) 40%, transparent);
+    --reply: linear-gradient(to right, color-mix(in srgb, var(--wp-mauve), transparent 90%) 40%, transparent);
+    --reply-hover: linear-gradient(to right, color-mix(in srgb, var(--wp-mauve), transparent 95%) 40%, transparent);
+
+    --online: var(--wp-green);
+    --dnd: var(--wp-red);
+    --idle: var(--wp-yellow);
+    --streaming: var(--wp-mauve);
+    --offline: var(--wp-overlay0);
+
+    --border-light: var(--hover);
+    --border: color-mix(in srgb, var(--wp-surface2), transparent 40%);
+    --border-hover: color-mix(in srgb, var(--accent-2), transparent 60%);
+    --button-border: color-mix(in srgb, var(--wp-text), transparent 90%);
+
+    /* midnight's five steps of each named colour: 1 brightest, 5 deepest */
+    --red-1: color-mix(in oklab, var(--wp-red), var(--wp-text) 25%);
+    --red-2: var(--wp-red);
+    --red-3: color-mix(in oklab, var(--wp-red), var(--wp-base) 10%);
+    --red-4: color-mix(in oklab, var(--wp-red), var(--wp-base) 20%);
+    --red-5: color-mix(in oklab, var(--wp-red), var(--wp-base) 30%);
+    --green-1: color-mix(in oklab, var(--wp-green), var(--wp-text) 25%);
+    --green-2: var(--wp-green);
+    --green-3: color-mix(in oklab, var(--wp-green), var(--wp-base) 10%);
+    --green-4: color-mix(in oklab, var(--wp-green), var(--wp-base) 20%);
+    --green-5: color-mix(in oklab, var(--wp-green), var(--wp-base) 30%);
+    --blue-1: color-mix(in oklab, var(--wp-blue), var(--wp-text) 25%);
+    --blue-2: var(--wp-blue);
+    --blue-3: color-mix(in oklab, var(--wp-blue), var(--wp-base) 10%);
+    --blue-4: color-mix(in oklab, var(--wp-blue), var(--wp-base) 20%);
+    --blue-5: color-mix(in oklab, var(--wp-blue), var(--wp-base) 30%);
+    --yellow-1: color-mix(in oklab, var(--wp-yellow), var(--wp-text) 25%);
+    --yellow-2: var(--wp-yellow);
+    --yellow-3: color-mix(in oklab, var(--wp-yellow), var(--wp-base) 10%);
+    --yellow-4: color-mix(in oklab, var(--wp-yellow), var(--wp-base) 20%);
+    --yellow-5: color-mix(in oklab, var(--wp-yellow), var(--wp-base) 30%);
+    --purple-1: color-mix(in oklab, var(--wp-mauve), var(--wp-text) 25%);
+    --purple-2: var(--wp-mauve);
+    --purple-3: color-mix(in oklab, var(--wp-mauve), var(--wp-base) 10%);
+    --purple-4: color-mix(in oklab, var(--wp-mauve), var(--wp-base) 20%);
+    --purple-5: color-mix(in oklab, var(--wp-mauve), var(--wp-base) 30%);
+
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+    :root { color-scheme: light; }
+}
+
+/* -- bits of the vault ---------------------------------------------------------------------- */
+
+/* AnuPpuccin's rainbow headings, in messages */
+[class*='markup_'] h1 { color: var(--wp-red); }
+[class*='markup_'] h2 { color: var(--wp-peach); }
+[class*='markup_'] h3 { color: var(--wp-yellow); }
+
+/* bold and italic as in the editor */
+[class*='markup_'] strong { color: var(--wp-peach); }
+[class*='markup_'] em { color: var(--wp-green); }
+
+/* inline code as a tinted pill */
+[class*='markup_'] code.inline {
+    background: color-mix(in srgb, var(--wp-mauve), transparent 88%);
+    color: var(--wp-mauve);
+    border: none;
+    border-radius: 4px;
+}
+
+/* quotes like Obsidian's callouts: an accent bar and a faint wash */
+[class*='blockquoteDivider_'] {
+    background: var(--accent-2);
+}
+[class*='blockquoteContainer_'] {
+    background: color-mix(in srgb, var(--accent-2), transparent 94%);
+    border-radius: 0 6px 6px 0;
+}
+
+/* selection in the accent */
+::selection {
+    background: color-mix(in srgb, var(--accent-2), transparent 70%);
+}
+
+/* @colours: themes.py puts the wallpaper's colours here */

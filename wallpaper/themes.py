@@ -24,8 +24,8 @@ def islet(c):
 def borders(c):
     return '0xff' + hexc(c['bar']['accent'])
 
-def rex(c):
-    t = c['terminal']
+def rex(c, scheme='terminal'):
+    t = c[scheme]
     out = ['# ' + NOTE] + ['palette = %d=%s' % (i, hx(x)) for i, x in enumerate(t['ansi'])]
     out += ['%s = %s' % (k, hx(t[v])) for k, v in (
         ('background', 'bg'), ('foreground', 'fg'), ('cursor-color', 'accent'), ('cursor-text', 'bg'),
@@ -74,6 +74,16 @@ def zen(c):
     css = ['/* ' + NOTE + ' */', ':root {'] + ['  --canvas-%s: %s;' % (k, hx(v)) for k, v in p.items()]
     css.append('  --canvas-veil: rgba(%s, 0.86);' % ', '.join(str(round(x * 255)) for x in p['base']))
     return '\n'.join(css + ['}'])
+
+def vesktop(c):
+    """The Vesktop theme "Wallpaper": vesktop.css (the look, on top of midnight) with the
+    colours of both appearances as --wp-*; the light ones apply while macOS is light."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vesktop.css'), encoding='utf-8') as f:
+        template = f.read()
+    block = lambda p, pad: [pad + '--wp-%s: %s;' % (k, hx(v)) for k, v in p.items()]
+    css = ['/* ' + NOTE + ' */', ':root {'] + block(c['dark'], '    ') + ['}',
+           '@media (prefers-color-scheme: light) {', '    :root {'] + block(c['light'], '        ') + ['    }', '}']
+    return template.rstrip() + '\n' + '\n'.join(css)
 
 # -- code editors -------------------------------------------------------------
 
@@ -154,8 +164,10 @@ def zed(c):
     return json.dumps({'$schema': 'https://zed.dev/schema/themes/v0.2.0.json', 'name': 'Wallpaper',
                        'author': NOTE, 'themes': [{'name': 'Wallpaper', 'appearance': 'dark', 'style': ui}]}, indent=2)
 
-FILES = {'islet.json': islet, 'borders': borders, 'rex-wallpaper': rex, 'btop.theme': btop,
-         'obsidian.css': obsidian, 'zen.css': zen, 'nvim.lua': nvim, 'zed.json': zed}
+FILES = {'islet.json': islet, 'borders': borders, 'rex-wallpaper': rex,
+         'rex-wallpaper-light': lambda c: rex(c, 'terminal_light'), 'btop.theme': btop,
+         'obsidian.css': obsidian, 'zen.css': zen, 'nvim.lua': nvim, 'zed.json': zed,
+         'vesktop.css': vesktop}
 
 def main():
     image, out, mode = sys.argv[1:4]
