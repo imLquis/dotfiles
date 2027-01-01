@@ -1,0 +1,467 @@
+// Zed keys, as in Neovim with LazyVim (../nvim). Zed runs in vim mode, so only what vim itself
+// doesn't have is here. The first blocks are Zed's own panels and older keys, the block
+// "LazyVim" near the end has the rest. Where both had a key, Neovim's meaning won.
+[
+  {
+    "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      // put key-bindings here if you want them to work in normal & visual mode
+      // Sidebar toggles (double the mnemonic, like space g g)
+      "space g g": "git_panel::ToggleFocus",
+      "space d d": "debug_panel::ToggleFocus",
+      "space o o": "outline_panel::ToggleFocus",
+      "space t t": "terminal_panel::ToggleFocus",
+      "space c c": "collab_panel::ToggleFocus",
+      // Git
+      "space g h d": "editor::ToggleSelectedDiffHunks",
+      "space g s": "git_panel::ToggleFocus",
+      // Toggle inlay hints
+      "space t i": "editor::ToggleInlayHints",
+      // Toggle soft wrap
+      "space u w": "editor::ToggleSoftWrap",
+      // NOTE: Toggle Zen mode, not fully working yet
+      "space c z": "workspace::ToggleCenteredLayout",
+      // Open markdown preview
+      "space m p": "markdown::OpenPreview",
+      "space m P": "markdown::OpenPreviewToTheSide",
+      "space m f": "markdown::OpenFollowingPreview",
+      // Open recent project
+      "space f p": "projects::OpenRecent",
+      // Search word under cursor
+      "space s w": "pane::DeploySearch",
+      // Agent integration (works with native and ACP agents)
+      "space a n": "agent::NewThread",
+      "space a D": "agent::OpenAgentDiff",
+      "space a s": [
+        "action::Sequence",
+        ["editor::SelectEnclosingSymbol", "agent::AddSelectionToThread"],
+      ],
+      "space a y": "agent::AddSelectionToThread",
+      "space a Y": "agent::AddSelectionToThread",
+      // Yank-for-Claude equivalent: Zed sends file/range context to the active agent
+      "space y": "agent::AddSelectionToThread",
+      "space Y": "agent::AddSelectionToThread",
+      "space o s": "agent::ToggleFocus",
+      // LazyVim UI toggles
+      "space u z": "workspace::ToggleCenteredLayout",
+      "space u Z": "workspace::ToggleEditorZoom",
+      // Edit predictions
+      "space c t": "editor::ShowEditPrediction",
+      // Go to file with `gf`
+      "g f": "editor::OpenExcerpts",
+      // Enhanced Diagnostics (Neovim-inspired)
+      "space d e": "editor::Hover",
+      "space d q": "diagnostics::Deploy",
+    },
+  },
+  {
+    "context": "Editor && showing_completions",
+    "use_key_equivalents": true,
+    // Matches the tj configuration for neovim :D
+    "bindings": {
+      "ctrl-n": "editor::ContextMenuNext",
+      "ctrl-p": "editor::ContextMenuPrevious",
+      "ctrl-y": "editor::ConfirmCompletion",
+      "enter": "editor::ConfirmCompletion",
+      "tab": "editor::ComposeCompletion",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      // put key-bindings here if you want them to work only in normal mode
+      // Window movement bindings
+      // Ctrl jklk to move between panes
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      // +LSP (Neovim-inspired)
+      "K": "editor::Hover",
+      "space c a": "editor::ToggleCodeActions",
+      "space .": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+      "g d": "editor::GoToDefinition",
+      "g D": "editor::GoToDeclaration",
+      "g i": "editor::GoToImplementation",
+      "g I": "editor::GoToImplementation",
+      "g t": "editor::GoToTypeDefinition",
+      "g T": "editor::GoToTypeDefinitionSplit",
+      // Neovim 0.11/LazyVim LSP mappings
+      "g r a": "editor::ToggleCodeActions",
+      "g r i": "editor::GoToImplementation",
+      "g r n": "editor::Rename",
+      "g r r": "editor::FindAllReferences",
+      "g r t": "editor::GoToTypeDefinition",
+      "] d": "editor::GoToDiagnostic",
+      "[ d": "editor::GoToPreviousDiagnostic",
+      "] e": ["editor::GoToDiagnostic", { "severity": "error" }],
+      "[ e": ["editor::GoToPreviousDiagnostic", { "severity": "error" }],
+      "] w": ["editor::GoToDiagnostic", { "severity": "warning" }],
+      "[ w": ["editor::GoToPreviousDiagnostic", { "severity": "warning" }],
+      "] q": "editor::GoToDiagnostic",
+      "[ q": "editor::GoToPreviousDiagnostic",
+      "] D": [
+        "action::Sequence",
+        ["editor::MoveToEnd", "editor::GoToPreviousDiagnostic"],
+      ],
+      "[ D": [
+        "action::Sequence",
+        ["editor::MoveToBeginning", "editor::GoToDiagnostic"],
+      ],
+      // Symbol search (Neovim telescope-inspired)
+      "space s s": "outline::Toggle",
+      "space s S": "project_symbols::Toggle",
+      // Diagnostics
+      "space s d": "diagnostics::Deploy",
+      "space s D": "diagnostics::DeployCurrentFile",
+      "space x x": "diagnostics::Deploy",
+      // Enhanced Window Management (Neovim-inspired)
+      "space w w": "workspace::ActivateNextPane",
+      "space w d": "pane::JoinIntoNext",
+      "space w -": "pane::SplitDown",
+      "space w |": "pane::SplitRight",
+      // Code folding (matches za, zR, zM)
+      "space z a": "editor::ToggleFold",
+      "space z o": "editor::UnfoldAll",
+      "space z c": "editor::FoldAll",
+      // +Git
+      "space g d": "git::Diff",
+      "space g D": "git::DiffBranch",
+      "space g v": "git::Diff",
+      "space g V": "git::DiffBranch",
+      // Git prev/next hunk
+      "] h": "editor::GoToHunk",
+      "[ h": "editor::GoToPreviousHunk",
+      // + Buffers
+      // Switch between buffers
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "[ b": "pane::ActivatePreviousItem",
+      "] b": "pane::ActivateNextItem",
+      // Close active panel
+      "shift-q": "pane::CloseActiveItem",
+      "space b d": "pane::CloseActiveItem",
+      // Close other/left/right items
+      "space b o": "pane::CloseOtherItems",
+      "space b l": "pane::CloseItemsToTheLeft",
+      "space b r": "pane::CloseItemsToTheRight",
+      // Save file
+      "ctrl-s": "workspace::Save",
+      // File finder (Neovim telescope-inspired)
+      // All files by name, see tasks.json. Zed's own finder lists only recent ones until you type.
+      "space space": ["task::Spawn", { "task_name": "Find files" }],
+      "space f f": "file_finder::Toggle",
+      "space f r": "file_finder::Toggle",
+      "space f R": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      // Project search (Neovim telescope-inspired)
+      "space /": "pane::DeploySearch",
+      "space s g": "pane::DeploySearch",
+      // TODO: Open other files
+      // Show project panel with current file
+      "space e": "pane::RevealInProjectPanel",
+      // Buffer search (renamed from conflicting space w)
+      "space s b": "buffer_search::Deploy",
+      // Window splits (keep existing shortcuts)
+      "space |": "pane::SplitRight",
+      "space _": "pane::SplitDown",
+    },
+  },
+  // Empty pane, set of keybindings that are available when there is no active editor
+  {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "space space": ["task::Spawn", { "task_name": "Find files" }],
+      "space f f": "file_finder::Toggle",
+      "space f r": "file_finder::Toggle",
+      // Open recent project
+      "space f p": "projects::OpenRecent",
+      "space e": "project_panel::ToggleFocus",
+      "space /": "pane::DeploySearch",
+      "space f n": "workspace::NewFile",
+      "space q q": "zed::Quit",
+    },
+  },
+  // Comment code
+  {
+    "context": "Editor && vim_mode == visual && !VimWaiting && !menu",
+    "bindings": {
+      // visual, visual line & visual block modes
+      "g c": "editor::ToggleComments",
+      "g r a": "editor::ToggleCodeActions",
+      "space c a": "editor::ToggleCodeActions",
+      "space c f": "editor::FormatSelections",
+      "space r s": "repl::RunInPlace",
+      "ctrl-s": ["action::Sequence", ["workspace::Save", "vim::SwitchToNormalMode"]],
+      // Indent and keep the selection
+      ">": "editor::Indent",
+      "<": "editor::Outdent",
+      // Hunks: stage, throw away
+      "g h": "git::ToggleStaged",
+      "g H": "git::Restore",
+      // Smaller part of the code again (ctrl-space takes a bigger one)
+      "backspace": "vim::SelectSmallerSyntaxNode",
+    },
+  },
+  // Better escape
+  {
+    "context": "Editor && vim_mode == insert && !menu",
+    "bindings": {
+      "k j": "vim::NormalBefore", // remap jj in insert mode to escape
+      "j k": "vim::NormalBefore", // remap jk in insert mode to escape
+      "ctrl-s": ["action::Sequence", ["workspace::Save", "vim::NormalBefore"]],
+      "ctrl-k": "editor::ShowSignatureHelp",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+    },
+  },
+  // Zed-specific change operator shortcuts
+  {
+    "context": "Editor && vim_operator == c",
+    "bindings": {
+      "c": "vim::CurrentLine",
+      "r": "editor::Rename",
+      "a": "editor::ToggleCodeActions",
+    },
+  },
+  // Toggle terminal
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-\\": "terminal_panel::ToggleFocus",
+      "ctrl-/": "terminal_panel::Toggle",
+      "cmd-b": "workspace::ToggleLeftDock",
+    },
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      // Enhanced terminal escape (Neovim-inspired)
+      "escape escape": "workspace::ToggleBottomDock",
+      "ctrl-/": "terminal_panel::Toggle",
+      "shift-enter": [
+        "terminal::SendText",
+        "\u001b\r"
+      ],
+    },
+  },
+  // The file list, and other full-screen programs in a tab, need these keys themselves
+  {
+    "context": "Terminal && screen == alt && !Dock",
+    "bindings": {
+      "escape": ["terminal::SendKeystroke", "escape"],
+      "ctrl-j": ["terminal::SendKeystroke", "ctrl-j"],
+      "ctrl-k": ["terminal::SendKeystroke", "ctrl-k"],
+    },
+  },
+  // File panel (netrw)
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "A": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+      "x": "project_panel::Cut",
+      "c": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      // Close project panel (project panel is on the left)
+      "q": "workspace::ToggleLeftDock",
+      "space e": "workspace::ToggleLeftDock",
+      // Navigate between panel
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
+  // Panel navigation
+  {
+    "context": "Dock",
+    "bindings": {
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+    },
+  },
+  // Run nearest task
+  {
+    "context": "EmptyPane || SharedScreen || vim_mode == normal",
+    "bindings": {
+      "space r t": [
+        "editor::SpawnNearestTask",
+        {
+          "reveal": "no_focus",
+        },
+      ],
+    },
+  },
+  // Jumps, as with flash.nvim: s puts two letters on every word, S selects more and more code
+  {
+    "context": "vim_mode == normal || vim_mode == visual",
+    "bindings": {
+      "s": "vim::HelixJumpToWord",
+      "S": "vim::SelectLargerSyntaxNode",
+    },
+  },
+  // LazyVim: the keys of its which-key menu, in its order
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      // Buffers: the last one, all of them
+      "space b b": "pane::AlternateFile",
+      "space `": "pane::AlternateFile",
+      "space b e": "tab_switcher::Toggle",
+      "space f b": "tab_switcher::Toggle",
+      "space f B": "tab_switcher::ToggleAll",
+      // Files
+      "space f n": "workspace::NewFile",
+      "space f c": "zed::OpenSettingsFile",
+      "space f F": "file_finder::Toggle",
+      "space f g": "file_finder::Toggle",
+      "space f e": "project_panel::ToggleFocus",
+      "space f E": "project_panel::ToggleFocus",
+      "space E": "project_panel::ToggleFocus",
+      "space f t": "terminal_panel::Toggle",
+      "space f T": "terminal_panel::Toggle",
+      // Windows: space w is ctrl-w
+      "space -": "pane::SplitDown",
+      "space w h": "workspace::ActivatePaneLeft",
+      "space w j": "workspace::ActivatePaneDown",
+      "space w k": "workspace::ActivatePaneUp",
+      "space w l": "workspace::ActivatePaneRight",
+      "space w s": "pane::SplitDown",
+      "space w v": "pane::SplitRight",
+      "space w q": "pane::CloseActiveItem",
+      "space w o": "workspace::CloseInactiveTabsAndPanes",
+      "space w =": "vim::ResetPaneSizes",
+      "space w m": "workspace::ToggleEditorZoom",
+      "ctrl-up": "vim::ResizePaneUp",
+      "ctrl-down": "vim::ResizePaneDown",
+      "ctrl-left": "vim::ResizePaneLeft",
+      "ctrl-right": "vim::ResizePaneRight",
+      // Code
+      "space c A": "editor::ToggleCodeActions",
+      "space c d": "editor::Hover",
+      "space c l": "lsp_tool::ToggleMenu",
+      "space c m": "zed::Extensions",
+      "space c o": "editor::OrganizeImports",
+      "space c p": "markdown::OpenPreviewToTheSide",
+      "space c s": "outline_panel::ToggleFocus",
+      "space c S": "editor::FindAllReferences",
+      "space c v": "toolchain::Select",
+      "g r": "editor::FindAllReferences",
+      "g y": "editor::GoToTypeDefinition",
+      "g K": "editor::ShowSignatureHelp",
+      "g O": "outline::Toggle",
+      "g a i": "call_hierarchy::ShowIncomingCalls",
+      "g a o": "call_hierarchy::ShowOutgoingCalls",
+      "] ]": "editor::GoToNextReference",
+      "[ [": "editor::GoToPreviousReference",
+      "alt-n": "editor::GoToNextReference",
+      "alt-p": "editor::GoToPreviousReference",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+      // Git: gh and gH wait for the hunk itself (gh), like in mini.diff
+      "g h g h": "git::ToggleStaged",
+      "g H g h": "git::Restore",
+      "[ H": ["action::Sequence", ["editor::MoveToBeginning", "editor::GoToHunk"]],
+      "] H": ["action::Sequence", ["editor::MoveToEnd", "editor::GoToPreviousHunk"]],
+      "space g b": "editor::BlameHover",
+      "space g e": "git_panel::ToggleFocus",
+      "space g G": "git_panel::ToggleFocus",
+      "space g L": "git_graph::Open",
+      "space g o": "editor::ToggleSelectedDiffHunks",
+      "space g S": "git::ViewStash",
+      // Search
+      "space :": "command_palette::Toggle",
+      "space s c": "command_palette::Toggle",
+      "space s C": "command_palette::Toggle",
+      "space s \"": "vim::ToggleRegistersView",
+      "space s m": "vim::ToggleMarksView",
+      "space s G": "pane::DeploySearch",
+      "space s h": "zed::OpenDocs",
+      "space s k": "zed::OpenKeymap",
+      "space ?": "zed::OpenKeymap",
+      "space s t": ["pane::DeploySearch", { "query": "\\b(TODO|FIX|FIXME|HACK|WARN|PERF|NOTE)\\b", "regex": true, "case_sensitive": true }],
+      "space s T": ["pane::DeploySearch", { "query": "\\b(TODO|FIX|FIXME|HACK|WARN|PERF|NOTE)\\b", "regex": true, "case_sensitive": true }],
+      // Lists
+      "space x X": "diagnostics::DeployCurrentFile",
+      "space x q": "diagnostics::Deploy",
+      "space x Q": "diagnostics::Deploy",
+      "space x l": "diagnostics::Deploy",
+      "space x L": "diagnostics::Deploy",
+      "space x t": ["pane::DeploySearch", { "query": "\\b(TODO|FIX|FIXME|HACK|WARN|PERF|NOTE)\\b", "regex": true, "case_sensitive": true }],
+      "space x T": ["pane::DeploySearch", { "query": "\\b(TODO|FIX|FIXME|HACK|WARN|PERF|NOTE)\\b", "regex": true, "case_sensitive": true }],
+      // The agent's changes in this file, like Claude's in Neovim: take or refuse them all
+      "space a a": "agent::KeepAll",
+      "space a d": "agent::RejectAll",
+      // Switches
+      "space u C": "theme_selector::Toggle",
+      "space u d": "editor::ToggleDiagnostics",
+      "space u g": "editor::ToggleIndentGuides",
+      "space u h": "editor::ToggleInlayHints",
+      "space u I": "dev::OpenSyntaxTreeView",
+      "space u l": "editor::ToggleLineNumbers",
+      "space u L": "editor::ToggleRelativeLineNumbers",
+      // Zed itself, where Neovim has Lazy and its sessions
+      "space l": "zed::Extensions",
+      "space q q": "zed::Quit",
+      "space q S": "projects::OpenRecent",
+      // Run code, as with iron.nvim
+      "space r r": "repl::Sessions",
+      "space r l": "repl::RunInPlace",
+      "space r c": "repl::RunInPlace",
+      "space r n": "repl::Run",
+    },
+  },
+  {
+    "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      "space a c": "agent::ToggleFocus",
+      "space a f": "agent::ToggleFocus",
+      "space g B": "editor::OpenPermalinkToLine",
+      "space g Y": "editor::CopyPermalinkToLine",
+      "space s r": ["pane::DeploySearch", { "replace_enabled": true }],
+      "space s W": "pane::DeploySearch",
+      "ctrl-space": "vim::SelectLargerSyntaxNode",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == visual && !VimWaiting && !menu",
+    "bindings": {
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+    },
+  },
+  // Functions and classes, also after an operator (d ] f)
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "] f": "vim::NextMethodStart",
+      "[ f": "vim::PreviousMethodStart",
+      "] F": "vim::NextMethodEnd",
+      "[ F": "vim::PreviousMethodEnd",
+      "] c": "vim::NextSectionStart",
+      "[ c": "vim::PreviousSectionStart",
+      "] C": "vim::NextSectionEnd",
+      "[ C": "vim::PreviousSectionEnd",
+    },
+  },
+  // Text objects of mini.ai: b any bracket, g the whole file, e part of a word
+  {
+    "context": "vim_operator == a || vim_operator == i || vim_operator == cs",
+    "bindings": {
+      "b": "vim::MiniBrackets",
+      "g": "vim::EntireFile",
+      "e": "vim::Subword",
+    },
+  },
+]
