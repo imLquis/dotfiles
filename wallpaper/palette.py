@@ -8,10 +8,11 @@ How the colours are chosen
   * Readability: a bar can lie on any edge of the screen, so the strip of wallpaper that
     is hardest to read on is measured. Text gets just enough lightness to keep contrast
     there, with a chip on top as the worst case: primary text 6:1, secondary 4.5:1.
-  * Paper: the apps don't get grey. Their backgrounds are parchment (the hue of the paper
-    themes.py makes for Zen's pages), with brown ink on it: darker, warmer paper in light
-    mode and umber in dark mode. The wallpaper shows in the accent, in how the paper's hue
-    leans, and in the named colours.
+  * Dark mode: grey like OneDark, the greys lightly tinted with the wallpaper's hue (also a
+    faint tint, if it is the same all over), with muted, dimmed colours.
+  * Light mode: paper rather than white, darker, with ink on it, in a muted tone of the
+    wallpaper: warm paper for red, brown and tan wallpapers, greyed sage for green, grey-blue
+    for teal and blue, a soft warm grey for a grey one.
   * Appearance: in light mode the bar is light with dark text. Rex, Neovim, Zed, Zen, Obsidian
     and Vesktop get both appearances and switch with macOS; btop gets the current one.
 Pure standard library, so no pip installs: sync.sh makes the BMP with sips.
@@ -177,7 +178,7 @@ def lightness_needed(h, s, l_start, l_limit, target, backdrops):
 # Per appearance: glass lightness, chip (tone, opacity on dark / light wallpaper),
 # and for each text colour: (start lightness, limit, contrast target).
 MODES = {
-    'dark': dict(glass_l=lambda ts: 0.12 + 0.03 * ts, chip_l=0.80, chip_alpha=(0.19, 0.12),
+    'dark': dict(glass_l=lambda ts: 0.14 + 0.02 * ts, chip_l=0.80, chip_alpha=(0.19, 0.12),
                  GREY_4=(0.80, 0.94, 6.0), GREY_3=(0.58, 0.85, 4.5), GREY_2=(0.34, 0.65, 2.2),
                  WHITE=(0.90, 0.97, 7.0), ACCENT=(0.64, 0.86, 4.5), NAMED=(0.64, 0.84, 4.5)),
     'light': dict(glass_l=lambda ts: 0.86 - 0.03 * ts, chip_l=0.30, chip_alpha=(0.10, 0.08),
@@ -195,29 +196,12 @@ CTP_NAMED = dict(rosewater=(0.03, 0.55, 0.10), flamingo=(0.00, 0.65, 0.06), pink
                  teal=(0.46, 0.85, 0.00), sky=(0.53, 0.85, 0.04), sapphire=(0.55, 0.90, -0.02),
                  blue=(0.61, 0.90, 0.00))
 
-# Per appearance: lightness of each grey (crust .. text), saturation of the
-# backgrounds and text as a share of the tint, and contrast targets on the base.
+# Per appearance, for the named colours and the accent: (start lightness, limit), and
+# whether they get lighter (dark mode) or darker to reach contrast on the base.
 CTP_MODES = {
-    'dark': dict(L=dict(crust=0.055, mantle=0.075, base=0.095, surface0=0.135, surface1=0.175,
-                        surface2=0.225, overlay0=0.40, overlay1=0.47, overlay2=0.54,
-                        subtext0=0.66, subtext1=0.75, text=0.86),
-                 named_l=(0.68, 0.90), accent_l=(0.74, 0.92), lighter=True),
-    'light': dict(L=dict(crust=0.86, mantle=0.90, base=0.94, surface0=0.87, surface1=0.82,
-                         surface2=0.77, overlay0=0.60, overlay1=0.53, overlay2=0.46,
-                         subtext0=0.38, subtext1=0.30, text=0.18),
-                  named_l=(0.44, 0.20), accent_l=(0.42, 0.18), lighter=False),
+    'dark': dict(named_l=(0.62, 0.88), accent_l=(0.68, 0.90), lighter=True),    # dimmer than catppuccin's
+    'light': dict(named_l=(0.44, 0.20), accent_l=(0.42, 0.18), lighter=False),
 }
-
-def ctp_palette(mode, th, ts, bs, ah, as_, nudge):
-    M = CTP_MODES[mode]
-    bg_s = min(bs, 0.32)                       # tinted, but never a loud background
-    fg_s = min(bs * 0.5, 0.22)
-    pal = {}
-    for k, l in M['L'].items():
-        s = bg_s if k.startswith(('crust', 'mantle', 'base', 'surface')) else \
-            (bg_s * 0.6 if k.startswith('overlay') else fg_s)
-        pal[k] = hls_rgb(th, l, s)
-    return dict(pal, **inks(M, pal['base'], ts, ah, as_, nudge))
 
 def inks(M, base, ts, ah, as_, nudge, soften=1.0):
     """The named colours and the accent (lavender), each just far enough from base to read.
@@ -235,26 +219,62 @@ def inks(M, base, ts, ah, as_, nudge, soften=1.0):
     pal['lavender'] = hls_rgb(ah, l, acc_s)
     return pal
 
-# -- paper --------------------------------------------------------------------
+# -- dark: grey, after OneDark --------------------------------------------------
 
-# Parchment in catppuccin's slots, for every app. Each grey is (lightness, saturation) on the
-# paper's hue: light mode is a darker, tan paper (the Zen pages' own, at 0.84) rather than
-# white, with brown ink; dark mode is umber with cream ink. The named colours and the accent
-# are greyer than catppuccin's, like ink, and solved for contrast on this paper.
-PAPER_HUE = 0.105                              # when themes.py gives none: parchment's own
-PAPER = {
-    'dark': dict(crust=(0.095, 0.26), mantle=(0.11, 0.25), base=(0.13, 0.24), surface0=(0.17, 0.22),
-                 surface1=(0.21, 0.20), surface2=(0.25, 0.18), overlay0=(0.40, 0.14), overlay1=(0.47, 0.15),
-                 overlay2=(0.54, 0.17), subtext0=(0.63, 0.20), subtext1=(0.71, 0.26), text=(0.80, 0.36)),
-    'light': dict(crust=(0.77, 0.40), mantle=(0.805, 0.42), base=(0.84, 0.45), surface0=(0.78, 0.40),
-                  surface1=(0.74, 0.37), surface2=(0.70, 0.34), overlay0=(0.55, 0.22), overlay1=(0.48, 0.22),
-                  overlay2=(0.41, 0.22), subtext0=(0.34, 0.24), subtext1=(0.26, 0.28), text=(0.17, 0.35)),
-}
+# Dark mode is grey like OneDark: its lightnesses (background about 0.17, not black), the
+# greys only lightly tinted with the wallpaper's hue, and muted, dimmed colours on them.
+# Each grey is (lightness, share of the tint's saturation).
+GREY = dict(crust=(0.105, 1.0), mantle=(0.135, 1.0), base=(0.165, 1.0), surface0=(0.205, 0.95),
+            surface1=(0.245, 0.9), surface2=(0.285, 0.85), overlay0=(0.40, 0.7), overlay1=(0.47, 0.65),
+            overlay2=(0.54, 0.6), subtext0=(0.63, 0.55), subtext1=(0.70, 0.5), text=(0.79, 0.45))
+GREY_INK = 0.70                                # saturation kept in the named colours and the accent
+
+def grey_saturation(strength):
+    """The greys' saturation: 0.02 on a grey wallpaper, up to 0.13 (OneDark's own) on a
+    clearly tinted one."""
+    return 0.02 + 0.11 * strength
+
+def grey_palette(th, gs, ts, ah, as_, nudge):
+    pal = {name: hls_rgb(th, l, gs * w) for name, (l, w) in GREY.items()}
+    return dict(pal, **inks(CTP_MODES['dark'], pal['base'], ts, ah, as_, nudge, GREY_INK))
+
+# -- light: paper ---------------------------------------------------------------
+
+# Light mode is paper rather than white: darker (0.84), with dark ink, in a muted tone of the
+# wallpaper. Each grey is (lightness, saturation), the saturation scaled by the tone's factor.
+PAPER = dict(crust=(0.77, 0.40), mantle=(0.805, 0.42), base=(0.84, 0.45), surface0=(0.78, 0.40),
+             surface1=(0.74, 0.37), surface2=(0.70, 0.34), overlay0=(0.55, 0.22), overlay1=(0.48, 0.22),
+             overlay2=(0.41, 0.22), subtext0=(0.34, 0.24), subtext1=(0.26, 0.28), text=(0.17, 0.35))
 PAPER_INK = 0.85                               # saturation kept in the named colours and the accent
 
-def paper_palette(mode, h, ts, ah, as_, nudge):
-    pal = {k: hls_rgb(h, l, s) for k, (l, s) in PAPER[mode].items()}
-    return dict(pal, **inks(CTP_MODES[mode], pal['base'], ts, ah, as_, nudge, PAPER_INK))
+# The paper's tone: warm wallpapers (red, brown, tan, yellow) keep their hue and a paper's
+# warmth, green turns into a greyed khaki-sage, teal and blue into grey-blue slate, purple into a
+# mauve grey. Anchors in degrees of the wallpaper's tint hue: (hue, the paper's hue, how much
+# of the paper's saturation it keeps). Between them linear; 150 .. 170 is past mint quickly.
+PAPER_TONES = [(0, 8, 0.80), (20, 20, 0.95), (40, 38, 1.00), (60, 50, 0.85), (90, 60, 0.55),
+               (150, 92, 0.45), (170, 188, 0.42), (200, 205, 0.42), (230, 220, 0.42),
+               (270, 262, 0.48), (320, 330, 0.60), (360, 368, 0.80)]
+PAPER_HUE = 38 / 360                           # plain parchment, softly, for a grey wallpaper
+PAPER_PLAIN = 0.30                             # its saturation factor there
+
+def paper_tone(th, strength):
+    """The paper's hue and saturation factor: the muted tone of PAPER_TONES for a tinted
+    wallpaper, a soft warm grey for a grey one. Mixed as colours (hue as the angle, the factor
+    as the length), not along the hue circle, so a faint blue never passes through green."""
+    d = (th % 1.0) * 360
+    for (d0, h0, k0), (d1, h1, k1) in zip(PAPER_TONES, PAPER_TONES[1:]):
+        if d0 <= d <= d1:
+            t = (d - d0) / (d1 - d0)
+            h, k = (h0 + t * (h1 - h0)) / 360, k0 + t * (k1 - k0)
+            break
+    w = min(1.0, strength * 2.5)               # how far the paper follows the wallpaper
+    x = (1 - w) * PAPER_PLAIN * math.cos(2 * math.pi * PAPER_HUE) + w * k * math.cos(2 * math.pi * h)
+    y = (1 - w) * PAPER_PLAIN * math.sin(2 * math.pi * PAPER_HUE) + w * k * math.sin(2 * math.pi * h)
+    return (math.atan2(y, x) / (2 * math.pi)) % 1.0, math.hypot(x, y)
+
+def paper_palette(h, k, ts, ah, as_, nudge):
+    pal = {name: hls_rgb(h, l, s * k) for name, (l, s) in PAPER.items()}
+    return dict(pal, **inks(CTP_MODES['light'], pal['base'], ts, ah, as_, nudge, PAPER_INK))
 
 # -- everything together ------------------------------------------------------
 
@@ -298,82 +318,84 @@ def bar_colours(rows, mode, th, ts, bs, ah, as_, nudge):
         out[k] = hls_rgb(h, lightness_needed(h, ns, l0, lim, tgt, [worst])[0], ns)
     return dict(out, surface=g1, chip=chip)
 
-# The bar's greys on the paper: saturation of its text (glass: x1.3 in dark mode, x1.1 in light)
-BAR_PAPER_S = dict(dark=0.20, light=0.36)
+# The bar's greys in light mode, on the paper: saturation of its text (glass x1.1)
+BAR_PAPER_S = 0.36
 
 HUES = dict(red=0.0, green=0.33, yellow=0.13, blue=0.6, magenta=0.83, cyan=0.5)
 
 TERM_HUES = dict(HUES, green=0.24, cyan=0.47)   # sage and grey-teal instead of mint and aqua
 TERM_NAMES = ('red', 'green', 'yellow', 'blue', 'magenta', 'cyan')
 
-def terminal_colours(h, ts, ah, as_, nudge):
-    """Rex's dark scheme, and btop's in dark mode: umber paper with cream ink, on the paper's
-    hue h. Accents are lightened only to stay readable."""
-    bg = hls_rgb(h, 0.11, 0.25)
-    rs = 0.23 + 0.07 * ts                       # accent saturation: .23 (grey wall) .. .30
+def terminal_colours(th, gs, ts, ah, as_, nudge):
+    """Rex's dark scheme, and btop's in dark mode: OneDark's greys, a little darker, tinted th
+    at saturation gs like the apps. Colours are muted, lightened only to stay readable."""
+    g = lambda l, w: hls_rgb(th, l, gs * w)     # a grey
+    bg = g(0.14, 1.0)
+    rs = 0.20 + 0.06 * ts                       # colours' saturation: .20 (grey wall) .. .26
     def pigment(k, l0):
-        hh = nudge(TERM_HUES[k])
-        return hls_rgb(hh, lightness_needed(hh, rs, l0, 0.80, 4.5, [bg])[0], rs)
-    fg, bright = hls_rgb(h, 0.78, 0.32), hls_rgb(h, 0.90, 0.40)
+        h = nudge(TERM_HUES[k])
+        return hls_rgb(h, lightness_needed(h, rs, l0, 0.80, 4.5, [bg])[0], rs)
+    fg, bright = g(0.74, 0.5), hls_rgb(ah, 0.86, as_ * 0.3)
     return dict(
-        ansi=[hls_rgb(h, 0.19, 0.22)] + [pigment(k, 0.56) for k in TERM_NAMES] + [fg]
-           + [hls_rgb(h, 0.42, 0.16)] + [pigment(k, 0.65) for k in TERM_NAMES] + [bright],
-        bg=bg, fg=fg, bright=bright, accent=hls_rgb(ah, 0.62, as_ * 0.6), select=hls_rgb(h, 0.23, 0.24),
-        # for programs in the terminal: quieter lines and text, and the accent and each colour in
-        # steps, from faint to strong
-        line=hls_rgb(h, 0.28, 0.20), faint=hls_rgb(h, 0.46, 0.16),
-        accents=[hls_rgb(ah, 0.45, as_ * 0.7), hls_rgb(ah, 0.62, as_ * 0.6), hls_rgb(ah, 0.76, as_ * 0.6)],
+        ansi=[g(0.22, 0.9)] + [pigment(k, 0.56) for k in TERM_NAMES] + [fg]
+           + [g(0.42, 0.7)] + [pigment(k, 0.65) for k in TERM_NAMES] + [bright],
+        bg=bg, fg=fg, bright=bright, accent=hls_rgb(ah, 0.62, as_ * 0.5), select=g(0.25, 0.9),
+        # for programs in the terminal: quieter lines and text, and the accent and each colour
+        # in steps, from faint to strong
+        line=g(0.30, 0.8), faint=g(0.46, 0.7),
+        accents=[hls_rgb(ah, 0.45, as_ * 0.6), hls_rgb(ah, 0.62, as_ * 0.5), hls_rgb(ah, 0.76, as_ * 0.5)],
         accent_is_red=abs((ah + 0.5) % 1.0 - 0.5) < 0.07,
         pigment=pigment,
-        shades=lambda k: [hls_rgb(nudge(TERM_HUES[k]), l, rs + 0.08) for l in (0.42, 0.56, 0.70)])
+        shades=lambda k: [hls_rgb(nudge(TERM_HUES[k]), l, rs + 0.06) for l in (0.42, 0.56, 0.70)])
 
-def terminal_light_colours(h, ts, ah, as_, nudge):
-    """Rex's light scheme, and btop's in light mode: the same tan paper as the apps, with brown
+def terminal_light_colours(h, tone, ts, ah, as_, nudge):
+    """Rex's light scheme, and btop's in light mode: the same paper as the apps, with dark
     ink. Colours are darkened just far enough to read on it, and a little richer, because dark
     muted colours look grey on a light ground. The same keys as terminal_colours."""
-    bg = hls_rgb(h, 0.84, 0.45)
+    g = lambda l, sat: hls_rgb(h, l, sat * tone)   # a grey on the paper
+    bg = g(0.84, 0.45)
     rs = 0.30 + 0.10 * ts
     def pigment(k, l0, s=rs):
         hh = nudge(TERM_HUES[k])
         return hls_rgb(hh, lightness_needed(hh, s, l0, 0.12, 4.5, [bg])[0], s)
-    fg = hls_rgb(h, lightness_needed(h, 0.35, 0.24, 0.06, 9.0, [bg])[0], 0.35)
-    bright = hls_rgb(h, 0.10, 0.40)
+    fg = hls_rgb(h, lightness_needed(h, 0.35 * tone, 0.24, 0.06, 9.0, [bg])[0], 0.35 * tone)
+    bright = g(0.10, 0.40)
     acs = as_ * 0.8
     return dict(
-        ansi=[hls_rgb(h, 0.30, 0.28)] + [pigment(k, 0.45) for k in TERM_NAMES] + [hls_rgb(h, 0.66, 0.30)]
-           + [hls_rgb(h, 0.44, 0.24)] + [pigment(k, 0.40, rs + 0.08) for k in TERM_NAMES] + [hls_rgb(h, 0.74, 0.36)],
-        bg=bg, fg=fg, bright=bright, select=hls_rgb(h, 0.74, 0.40),
+        ansi=[g(0.30, 0.28)] + [pigment(k, 0.45) for k in TERM_NAMES] + [g(0.66, 0.30)]
+           + [g(0.44, 0.24)] + [pigment(k, 0.40, rs + 0.08) for k in TERM_NAMES] + [g(0.74, 0.36)],
+        bg=bg, fg=fg, bright=bright, select=g(0.74, 0.40),
         accent=hls_rgb(ah, lightness_needed(ah, acs, 0.45, 0.20, 3.0, [bg])[0], acs),
-        line=hls_rgb(h, 0.70, 0.30), faint=hls_rgb(h, 0.48, 0.22),
+        line=g(0.70, 0.30), faint=g(0.48, 0.22),
         accents=[hls_rgb(ah, 0.62, acs), hls_rgb(ah, 0.46, acs), hls_rgb(ah, 0.32, acs)],
         accent_is_red=abs((ah + 0.5) % 1.0 - 0.5) < 0.07,
         pigment=pigment,
         shades=lambda k: [hls_rgb(nudge(TERM_HUES[k]), l, rs + 0.08) for l in (0.62, 0.48, 0.34)])
 
-def colours(image, mode, paper_hue=None):
-    """mode: the current appearance. bar: for it; terminal, terminal_light: Rex's two schemes;
-    paper: parchment for both appearances in catppuccin's slots (greys, named colours, the
-    accent as lavender); dark and light: the same slots in the wallpaper's tinted greys.
-    paper_hue(c) gives the paper's hue from c's dark and light."""
+def colours(image, mode):
+    """mode: the current appearance, and bar the bar's colours for it. dark: grey after
+    OneDark, lightly tinted; light: paper in a muted tone of the wallpaper (tone: its hue and
+    saturation factor); both in catppuccin's slots (greys, named colours, the accent as
+    lavender). terminal, terminal_light: Rex's two schemes, the same greys and paper."""
     rows = read_bmp(image)
     px = [p for r in rows for p in r]
     th, coherence, colourful = tint_hue(px)
     # tint strength 0..1: grey wallpapers stay grey, colourful ones tint the greys (dimly)
     ts = max(0.0, min(1.0, (colourful - 0.05) * 3.5)) * (0.6 + 0.4 * coherence)
-    bs = 0.04 + 0.52 * ts                       # saturation of the tinted greys (0.04 .. 0.56)
+    # how clearly tinted the greys and the paper are: also a faint tint counts, if it is the same
+    # over the whole picture (a grey-blue Nordic wallpaper), where ts would still be 0
+    tint = min(1.0, colourful / 0.08) * coherence ** 2
+    bs = 0.04 + 0.52 * ts                       # saturation of the bar's tinted greys (0.04 .. 0.56)
     ah = accent_hue(px, th)
     as_ = 0.10 + 0.50 * min(1.0, ts * 1.4)      # accent saturation: 0.10 (grey) .. 0.60 (dim colour)
+    h, k = paper_tone(th, tint)                 # from the tint itself: green may be sage here
     (th, keep_t), (ah, keep_a) = earthy(th), earthy(ah)   # no green: brown instead
     bs, as_ = bs * keep_t, as_ * keep_a
+    gs = grey_saturation(tint) * keep_t
     def nudge(h):                               # named colours lean 20% toward the wallpaper's hue
         return h + 0.20 * (((th - h + 0.5) % 1.0) - 0.5) * ts
-    base = (th, ts, bs, ah, as_, nudge)
-    # dark and light are the wallpaper's own tinted greys. The apps don't use them: themes.py's
-    # parchment() takes its hue from light's base, and paper_hue gives that hue back here.
-    dark, light = ctp_palette('dark', *base), ctp_palette('light', *base)
-    h = paper_hue(dict(dark=dark, light=light)) if paper_hue else PAPER_HUE
-    paper = (h, ts, ah, as_, nudge)
-    return dict(mode=mode, dark=dark, light=light,
-                paper=dict(dark=paper_palette('dark', *paper), light=paper_palette('light', *paper)),
-                bar=bar_colours(rows, mode, h, ts, BAR_PAPER_S[mode], ah, as_, nudge),
-                terminal=terminal_colours(*paper), terminal_light=terminal_light_colours(*paper))
+    grey, paper = (th, gs, ts, ah, as_, nudge), (h, k, ts, ah, as_, nudge)
+    bar = bar_colours(rows, 'dark', th, ts, gs, ah, as_, nudge) if mode == 'dark' else \
+        bar_colours(rows, 'light', h, ts, BAR_PAPER_S * k, ah, as_, nudge)
+    return dict(mode=mode, tone=(h, k), dark=grey_palette(*grey), light=paper_palette(*paper), bar=bar,
+                terminal=terminal_colours(*grey), terminal_light=terminal_light_colours(*paper))

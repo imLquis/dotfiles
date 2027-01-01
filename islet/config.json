@@ -1,6 +1,7 @@
 {
   "font" : "BlexMono Nerd Font Mono",
   "island" : true,
+  "keepMenuBarHidden" : true,
   "layout" : "frame",
   "manageGaps" : true,
   "position" : "top",
