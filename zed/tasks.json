@@ -1,0 +1,14 @@
+// Zed tasks for keys in keymap.json
+[
+  {
+    // All files of the project by name, in a tab. Enter opens one, tab marks several.
+    "label": "Find files",
+    "command": "fd --type f --hidden --exclude .git | sort -f | fzf --multi --print0 --scheme path --reverse --no-preview --color 16 | xargs -0 zed",
+    "shell": { "program": "/bin/sh" },
+    "reveal_target": "center",
+    "hide": "always",
+    "allow_concurrent_runs": true,
+    "show_summary": false,
+    "show_command": false,
+  },
+]
