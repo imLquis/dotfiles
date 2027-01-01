@@ -125,6 +125,25 @@ def accent_hue(px, fallback):
             best, score = h, sc
     return best if best is not None else fallback
 
+# Yellow-green and green tints look like mould once they are dark and grey (dark yellow is olive),
+# so the tint and the accent move out of them: to brown, which sits well next to green, and a
+# little greyer. Hues in degrees: from BROWN_FROM they lean toward BROWN, fully from BROWN_FULL
+# up to GREEN_TO; teal above that leans to the blue side instead, so nothing stays green.
+BROWN, BROWN_FROM, BROWN_FULL, GREEN_TO, CYAN = 32, 38, 50, 160, 185
+BROWN_GREYER = 0.25                             # saturation taken off a fully moved colour
+
+def earthy(h):
+    """A hue out of the greens, and how much of its saturation to keep."""
+    d = (h % 1.0) * 360
+    if BROWN_FROM < d < BROWN_FULL:
+        w = (d - BROWN_FROM) / (BROWN_FULL - BROWN_FROM)
+        return (d + w * (BROWN - d)) / 360, 1 - BROWN_GREYER * w
+    if BROWN_FULL <= d <= GREEN_TO:
+        return BROWN / 360, 1 - BROWN_GREYER
+    if GREEN_TO < d < 200:                      # teal .. cyan: squeeze onto CYAN .. 200
+        return (CYAN + (d - GREEN_TO) * (200 - CYAN) / (200 - GREEN_TO)) / 360, 1.0
+    return h, 1.0
+
 def bright_backdrop(strip):
     """The colour of the brighter part of the strip (80th percentile by luminance).
     The bar's blur evens out single bright pixels, so the very brightest are ignored."""
@@ -285,6 +304,8 @@ def colours(image, mode):
     bs = 0.04 + 0.52 * ts                       # saturation of the tinted greys (0.04 .. 0.56)
     ah = accent_hue(px, th)
     as_ = 0.10 + 0.50 * min(1.0, ts * 1.4)      # accent saturation: 0.10 (grey) .. 0.60 (dim colour)
+    (th, keep_t), (ah, keep_a) = earthy(th), earthy(ah)   # no green: brown instead
+    bs, as_ = bs * keep_t, as_ * keep_a
     def nudge(h):                               # named colours lean 20% toward the wallpaper's hue
         return h + 0.20 * (((th - h + 0.5) % 1.0) - 0.5) * ts
     base = (th, ts, bs, ah, as_, nudge)
