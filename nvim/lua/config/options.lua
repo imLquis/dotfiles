@@ -4,3 +4,6 @@
 --
 -- Set Spell Languages to english and german
 vim.opt.spelllang = { "de_de", "en_us" }
+
+-- Scratchpad pop-up: :Send turns this buffer into a note in the vault (lua/scratchpad.lua)
+require("scratchpad").setup()

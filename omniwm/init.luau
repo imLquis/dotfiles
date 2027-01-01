@@ -126,7 +126,7 @@ local function popup(app: Popup)
     end, { filter = { bundleId = bundleId }, reads = { "windows", "monitors", "frames" } })
 end
 
-popup({ key = "O", tileKey = "Shift+O", bundleId = "md.obsidian", slot = 1, size = { width = 1100, height = 850 } })
+popup({ key = "N", tileKey = "Shift+N", bundleId = "com.neovide.neovide", slot = 1, size = { width = 900, height = 700 } }) -- scratchpads, :Send → Obsidian Ideas
 popup({ key = "M", bundleId = "com.apple.Music", slot = 2 }) -- own size, so the Mini Player stays square
 
 -- Zen mode: Hyper+Return fills the screen with the focused window, tiled or floating, and
